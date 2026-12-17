@@ -1,4 +1,18 @@
 const q=s=>document.querySelector(s),zh=document.documentElement.lang==='zh-CN'
+if(new URLSearchParams(location.search).get('embed')==='1' && q('#scale,#station,#saved-time,#seconds')){
+ const panel=q('#time-step')||q('section.panel')
+ const title=q('h1'),main=q('main')
+ const full=document.createElement('a')
+ full.href=location.pathname
+ full.target='_blank'
+ full.rel='noopener'
+ full.textContent=zh?'AgentFEM · 完整算例与数据 ↗':'AgentFEM · Full case & data ↗'
+ const style=document.createElement('style')
+ style.textContent='body>header,body>footer,main.sheet>:not(.keep){display:none}main.sheet{margin:14px auto;max-width:760px}main.sheet h1{font-size:clamp(19px,3vw,27px);margin:12px auto 16px}main.sheet .panel{padding:14px}main.sheet .panel svg{max-height:310px}main.sheet .panel p{margin:8px 0;line-height:1.45}'
+ document.head.append(style)
+ main.prepend(full,title,panel)
+ for(const el of [full,title,panel])el.classList.add('keep')
+}
 if(q('#seconds')){
  const errors=JSON.parse(q('#time-step').dataset.error)
  function display(t){

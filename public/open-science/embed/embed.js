@@ -1,5 +1,9 @@
 const $=id=>document.getElementById(id);
 const entries={
+ roof:{gallery:true,en:'Shell roof deflection',zh:'薄壳屋盖的挠度',note:['Under a downward load, does every point move down? Rotate the roof and compare the crown with the free edge.','荷载向下，屋盖各处都向下移吗？转动屋盖，对照拱顶与自由边的位移。']},
+ wave:{gallery:true,en:'Standing wave in a bar',zh:'杆中的纵向驻波',note:['Move the probe from one end to the other. Where does the displacement change sign in this snapshot?','从杆的一端移到另一端。这一时刻，位移在哪里变号？']},
+ relaxation:{gallery:true,en:'Stress relaxation',zh:'应力松弛',note:['Keep the strain fixed. Compare the initial stress with later saved values.','应变保持不变。拖动时间滑块，看看应力降了多少。']},
+ transient:{gallery:true,en:'Heat conduction · time step',zh:'瞬态导热与时间步长',note:['Compare the temperature errors at the same instant for different time steps.','选定同一时刻，比较不同时间步长下的温度误差。']},
  steel:{path:'springback/?frame=71',en:'Steel springback · NUMISHEET ’93',zh:'钢板冲压回弹 · NUMISHEET ’93',note:['Ask which way the ends will move, then press Play. This is a replay of saved simulation results.','先让大家猜一猜：模具松开后，钢板两端往哪儿动？再点播放，查看仿真结果。']},
  memory:{path:'material-memory/',en:'Material memory · DENIM',zh:'材料记忆 · DENIM',note:['Explore loading histories and recorded model responses. This is not a material qualification test.','改变加载过程，查看已有模型结果。不用于材料性能鉴定。']},
  bracket:{path:'structural-design/',en:'Structural design · GINO',zh:'结构设计 · GINO',note:['The demo selects the nearest precomputed design; it does not run a neural operator or a new finite-element solve.','演示会匹配最接近的预计算方案，不在网页中运行神经算子或重新进行有限元计算。']},
@@ -15,17 +19,26 @@ function render(){
  $('demo').setAttribute('aria-label',zh?'选择演示':'Choose a demo');
  for(const option of $('demo').options)option.textContent=entries[option.value][zh?'zh':'en'];
  const entry=entries[$('demo').value];
- const url='https://lab.haoming-luo.com/'+(zh && entry===entries.steel?'springback/zh.html?frame=71':entry.path);
+ const key=$('demo').value;
+ const here=new URL(location.href);
+ here.searchParams.set('demo',key);
+ here.searchParams.set('lang',zh?'zh':'en');
+ if(location.protocol.startsWith('http'))history.replaceState(null,'',here);
+ const url='https://lab.haoming-luo.com/'+(entry.gallery?'gallery/'+key+(zh?'':'-en')+'.html':zh && entry===entries.steel?'springback/zh.html?frame=71':entry.path);
+ const src=url+(entry.gallery?'?embed=1':'');
  const title=entry[zh?'zh':'en'];
  $('scope').textContent=entry.note[Number(zh)];
  $('direct').href=url;
- $('handout').href='../../learn/'+(zh?'':'en.html');
- $('code').value=`<iframe src="${url}" title="AgentFEM — ${title}" loading="lazy" style="width:100%;height:820px;border:0" allow="fullscreen"></iframe>\n<p><a href="${url}" target="_blank" rel="noopener">AgentFEM — ${title} ↗</a></p>`;
+ $('handout').href=entry.gallery?'../../gallery/teach'+(zh?'':'-en')+'.html':'../../learn/'+(zh?'':'en.html');
+ if(entry.gallery)$('handout').textContent=zh?'教师备课 ↗':'Teaching kit ↗';
+ $('show').dataset.src=src;
+ $('code').value=`<iframe src="${src}" title="AgentFEM — ${title}" loading="lazy" style="width:100%;height:${entry.gallery?910:820}px;border:0" allow="fullscreen"></iframe>\n<p><a href="${url}" target="_blank" rel="noopener">AgentFEM — ${title} ↗</a></p>`;
  $('preview').replaceChildren();$('preview').hidden=true;$('status').textContent='';
 }
 $('language').onclick=()=>{zh=!zh;render()};
 $('demo').onchange=render;
-$('show').onclick=()=>{const frame=document.createElement('iframe');frame.src=$('direct').href;frame.title=entries[$('demo').value][zh?'zh':'en'];frame.allowFullscreen=true;$('preview').replaceChildren(frame);$('preview').hidden=false;};
+$('show').onclick=()=>{const frame=document.createElement('iframe');frame.src=$('show').dataset.src;frame.title=entries[$('demo').value][zh?'zh':'en'];if(entries[$('demo').value].gallery)frame.style.height='910px';frame.allowFullscreen=true;$('preview').replaceChildren(frame);$('preview').hidden=false;};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('code').value);$('status').textContent=zh?'已复制。':'Copied.';}catch{$('code').focus();$('code').select();$('status').textContent=zh?'代码已选中，请按 ⌘C 或 Ctrl+C。':'Code selected. Press ⌘C or Ctrl+C.';}};
-if(new URLSearchParams(location.search).get('demo')==='steel')$('demo').value='steel';
+const requested=new URLSearchParams(location.search).get('demo');
+if(Object.hasOwn(entries,requested))$('demo').value=requested;
 render();
