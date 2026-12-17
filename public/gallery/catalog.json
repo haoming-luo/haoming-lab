@@ -1,0 +1,580 @@
+{
+  "schemaVersion": 1,
+  "exerciseVersion": "0.5.4",
+  "repository": "https://github.com/haoming-luo/agentfem",
+  "bundles": [
+    {
+      "name": "Education",
+      "url": "https://lab.haoming-luo.com/gallery/AgentFEM-Education-054.zip",
+      "bytes": 350883,
+      "sha256": "fa65b2f024b4b11d1efcbb3db4402d06525368bd96708684d6db0bb7de53c944"
+    },
+    {
+      "name": "Advanced",
+      "url": "https://lab.haoming-luo.com/gallery/AgentFEM-Advanced-054.zip",
+      "bytes": 30017,
+      "sha256": "1b3607923e8497a70d1daca15ac244cb796ff8b1c1bc0e2da15b5f8b0228367e"
+    },
+    {
+      "name": "Dynamics",
+      "url": "https://lab.haoming-luo.com/gallery/AgentFEM-Dynamics-054.zip",
+      "bytes": 41577,
+      "sha256": "503e56aa601d603578fae8bc722281e56861bd84455674284e90035b36a2846f"
+    }
+  ],
+  "entries": [
+    {
+      "id": "PIPE",
+      "type": "interactive-lab",
+      "pages": {
+        "zh-CN": {
+          "title": "把阻尼器装在哪里？",
+          "topic": "PIPE / ROM",
+          "description": "搭一段管路，比较加装阻尼器前后的振幅。",
+          "url": "https://lab.haoming-luo.com/open-science/pipe-lab/"
+        },
+        "en": {
+          "title": "Where would you put a damper?",
+          "topic": "PIPE / ROM",
+          "description": "Build a pipe run and compare vibration amplitudes.",
+          "url": "https://lab.haoming-luo.com/open-science/pipe-lab/"
+        }
+      }
+    },
+    {
+      "id": "MORPH",
+      "type": "interactive-lab",
+      "pages": {
+        "zh-CN": {
+          "title": "软杆能弯成你画的形状吗？",
+          "topic": "MORPH",
+          "description": "画一条曲线，看看分区驱动能逼近到什么程度。",
+          "url": "https://lab.haoming-luo.com/morph/"
+        },
+        "en": {
+          "title": "Can a rod follow your sketch?",
+          "topic": "MORPH",
+          "description": "Draw a curve and check how closely the actuated rod follows it.",
+          "url": "https://lab.haoming-luo.com/morph/"
+        }
+      }
+    },
+    {
+      "id": "GINO",
+      "type": "interactive-lab",
+      "pages": {
+        "zh-CN": {
+          "title": "支架还能减重多少？",
+          "topic": "GINO",
+          "description": "改变几何参数，对照已有样本的质量与变形。",
+          "url": "https://lab.haoming-luo.com/structural-design/"
+        },
+        "en": {
+          "title": "How light can a bracket be?",
+          "topic": "GINO",
+          "description": "Explore mass and displacement using precomputed cases.",
+          "url": "https://lab.haoming-luo.com/structural-design/"
+        }
+      }
+    },
+    {
+      "id": "DENIM",
+      "type": "interactive-lab",
+      "pages": {
+        "zh-CN": {
+          "title": "应变相同，应力也相同吗？",
+          "topic": "DENIM",
+          "description": "换一条加载路径，观察应力随加载历史的变化。",
+          "url": "https://lab.haoming-luo.com/material-memory/"
+        },
+        "en": {
+          "title": "Same strain, different stress?",
+          "topic": "DENIM",
+          "description": "Switch loading histories and trace the stress response.",
+          "url": "https://lab.haoming-luo.com/material-memory/"
+        }
+      }
+    },
+    {
+      "id": "NUMISHEET",
+      "type": "engineering-case",
+      "pages": {
+        "zh-CN": {
+          "title": "钢板冲压后会弹回多少？",
+          "topic": "NUMISHEET ’93",
+          "description": "拖动 141 帧仿真回放，对比卸载前后的轮廓。",
+          "url": "https://lab.haoming-luo.com/springback/zh.html"
+        },
+        "en": {
+          "title": "How far does the steel spring back?",
+          "topic": "NUMISHEET ’93",
+          "description": "Scrub 141 saved frames and compare the two profiles.",
+          "url": "https://lab.haoming-luo.com/springback/"
+        }
+      }
+    },
+    {
+      "id": "HEX8",
+      "type": "engineering-case",
+      "pages": {
+        "zh-CN": {
+          "title": "计算提速后，损伤分布变了吗？",
+          "topic": "HEX8 / 255 041",
+          "description": "复合材料补片修复 · 对比两次计算保存的场数据。",
+          "url": "https://lab.haoming-luo.com/notes/composite-repair/zh.html"
+        },
+        "en": {
+          "title": "Did the damage field change?",
+          "topic": "HEX8 / 255 041",
+          "description": "Compare saved arrays from two composite repair runs.",
+          "url": "https://lab.haoming-luo.com/notes/composite-repair/"
+        }
+      }
+    },
+    {
+      "id": "beam",
+      "type": "exercise",
+      "pages": {
+        "zh-CN": {
+          "title": "这根梁会下沉多少？",
+          "topic": "01 / 悬臂梁挠度",
+          "description": "参考下沉量：0.383 mm",
+          "url": "https://lab.haoming-luo.com/gallery/beam.html"
+        },
+        "en": {
+          "title": "How far will this beam deflect?",
+          "topic": "01 / Cantilever deflection",
+          "description": "Reference tip deflection: 0.383 mm",
+          "url": "https://lab.haoming-luo.com/gallery/beam-en.html"
+        }
+      },
+      "exercise": 1,
+      "bundle": "Education",
+      "archive": {
+        "url": "https://lab.haoming-luo.com/gallery/beam-054.zip",
+        "bytes": 26778,
+        "sha256": "d7fd5d95478ebbd5b0e6422cab6134daa10a72166d90cd460aaf47483e958300"
+      },
+      "csv": {
+        "url": "https://lab.haoming-luo.com/gallery/beam.csv",
+        "bytes": 2241,
+        "sha256": "f3aaaff7c9df48bb416b17206e11c6e78710466344a6d7c8b16fccc5c27d39eb",
+        "columns": [
+          "x_mm",
+          "uy_mm"
+        ],
+        "rows": 81
+      }
+    },
+    {
+      "id": "cylinder",
+      "type": "exercise",
+      "pages": {
+        "zh-CN": {
+          "title": "内压会把圆筒撑大多少？",
+          "topic": "02 / 厚壁圆筒内压",
+          "description": "参考内壁膨胀：2.270 μm",
+          "url": "https://lab.haoming-luo.com/gallery/cylinder.html"
+        },
+        "en": {
+          "title": "How much does internal pressure expand a cylinder?",
+          "topic": "02 / Thick cylinder under pressure",
+          "description": "Reference inner-wall expansion: 2.270 μm",
+          "url": "https://lab.haoming-luo.com/gallery/cylinder-en.html"
+        }
+      },
+      "exercise": 2,
+      "bundle": "Education",
+      "archive": {
+        "url": "https://lab.haoming-luo.com/gallery/cylinder-054.zip",
+        "bytes": 9147,
+        "sha256": "361204e710caa25a6a8adc1365bbc2dd4cf3fe37df5b9fe79bc0d952e78cdcb9"
+      },
+      "csv": {
+        "url": "https://lab.haoming-luo.com/gallery/cylinder.csv",
+        "bytes": 3859,
+        "sha256": "42584a7f4ac56da1457853c3e9fe0be8bf202d66a61da80b967fab70447ca63a",
+        "columns": [
+          "radius_mm",
+          "ur_um",
+          "lame_um"
+        ],
+        "rows": 81
+      }
+    },
+    {
+      "id": "steady",
+      "type": "exercise",
+      "pages": {
+        "zh-CN": {
+          "title": "板的中间会有多热？",
+          "topic": "03 / 稳态导热",
+          "description": "参考中心温度：60.0 ℃",
+          "url": "https://lab.haoming-luo.com/gallery/steady.html"
+        },
+        "en": {
+          "title": "How hot is the centre of the plate?",
+          "topic": "03 / Steady conduction",
+          "description": "Reference centre temperature: 60.0 °C",
+          "url": "https://lab.haoming-luo.com/gallery/steady-en.html"
+        }
+      },
+      "exercise": 3,
+      "bundle": "Education",
+      "archive": {
+        "url": "https://lab.haoming-luo.com/gallery/steady-054.zip",
+        "bytes": 7284,
+        "sha256": "b07086ad918261d79622665e3a9d5de5d388649be7f8b8454217be56df3b6529"
+      },
+      "csv": {
+        "url": "https://lab.haoming-luo.com/gallery/steady.csv",
+        "bytes": 1970,
+        "sha256": "4d056c4a9327d69ae859a5c3e497846d9ed36a56a5e02f19a286b480c9f16699",
+        "columns": [
+          "x_mm",
+          "T_C"
+        ],
+        "rows": 81
+      }
+    },
+    {
+      "id": "transient",
+      "type": "exercise",
+      "pages": {
+        "zh-CN": {
+          "title": "它是怎样慢慢热起来的？",
+          "topic": "04 / 瞬态导热",
+          "description": "600 秒时中心温度：59.94 ℃",
+          "url": "https://lab.haoming-luo.com/gallery/transient.html"
+        },
+        "en": {
+          "title": "How does the plate warm up?",
+          "topic": "04 / Transient conduction",
+          "description": "Centre temperature at 600 s: 59.94 °C",
+          "url": "https://lab.haoming-luo.com/gallery/transient-en.html"
+        }
+      },
+      "exercise": 4,
+      "bundle": "Education",
+      "archive": {
+        "url": "https://lab.haoming-luo.com/gallery/transient-054.zip",
+        "bytes": 10560,
+        "sha256": "feee2de8b10b5058fa6446cfdf34f219394c3dbcecf4e7297e17f763f1cfdbd9"
+      },
+      "csv": {
+        "url": "https://lab.haoming-luo.com/gallery/transient.csv",
+        "bytes": 7253,
+        "sha256": "f506e251d2c96334929863b4f90f406478fbc41bcf09e185fb13156924a0800f",
+        "columns": [
+          "time_s",
+          "centre_C"
+        ],
+        "rows": 301
+      }
+    },
+    {
+      "id": "column",
+      "type": "exercise",
+      "pages": {
+        "zh-CN": {
+          "title": "细杆能承受多大的压力？",
+          "topic": "05 / 压杆失稳",
+          "description": "欧拉临界载荷：10.795 kN",
+          "url": "https://lab.haoming-luo.com/gallery/column.html"
+        },
+        "en": {
+          "title": "How much compression can a slender column carry?",
+          "topic": "05 / Column buckling",
+          "description": "Euler critical load: 10.795 kN",
+          "url": "https://lab.haoming-luo.com/gallery/column-en.html"
+        }
+      },
+      "exercise": 5,
+      "bundle": "Education",
+      "archive": {
+        "url": "https://lab.haoming-luo.com/gallery/column-054.zip",
+        "bytes": 7673,
+        "sha256": "addfb527cd28ab915fe950987ba7c84500f864ce4773fb4c6860cfc3e874d19f"
+      },
+      "csv": {
+        "url": "https://lab.haoming-luo.com/gallery/column.csv",
+        "bytes": 1096,
+        "sha256": "34b3f51b40108abfe402fff326f85d8fbbe4617b06116d24e94a92460777a202",
+        "columns": [
+          "force_N",
+          "tip_mm"
+        ],
+        "rows": 37
+      }
+    },
+    {
+      "id": "honeycomb",
+      "type": "exercise",
+      "pages": {
+        "zh-CN": {
+          "title": "为什么它越拉越宽？",
+          "topic": "06 / 负泊松比蜂窝",
+          "description": "蜂窝约 −1.30；实心板 0.30",
+          "url": "https://lab.haoming-luo.com/gallery/honeycomb.html"
+        },
+        "en": {
+          "title": "Why does it get wider when stretched?",
+          "topic": "06 / Auxetic honeycomb",
+          "description": "Honeycomb about −1.30; solid plate 0.30",
+          "url": "https://lab.haoming-luo.com/gallery/honeycomb-en.html"
+        }
+      },
+      "exercise": 6,
+      "bundle": "Education",
+      "archive": {
+        "url": "https://lab.haoming-luo.com/gallery/honeycomb-054.zip",
+        "bytes": 289551,
+        "sha256": "4463c2466e2fcbee269ceba766fb65e608336a41938737adc46497f66c4d9f90"
+      },
+      "csv": {
+        "url": "https://lab.haoming-luo.com/gallery/honeycomb.csv",
+        "bytes": 130,
+        "sha256": "e8ba195e42420ccc4c804b15a0ddfec90f6dea98c613ad5923299cbf30082228",
+        "columns": [
+          "apparent_poisson_ratio",
+          "axial_gauge_strain",
+          "transverse_gauge_strain"
+        ],
+        "rows": 1
+      }
+    },
+    {
+      "id": "relaxation",
+      "type": "exercise",
+      "pages": {
+        "zh-CN": {
+          "title": "拉伸停了，为什么应力还在下降？",
+          "topic": "07 / 黏弹性应力松弛",
+          "description": "广义 Maxwell 模型 · 11 个计算点",
+          "url": "https://lab.haoming-luo.com/gallery/relaxation.html"
+        },
+        "en": {
+          "title": "Why does stress fall at fixed strain?",
+          "topic": "07 / Stress relaxation",
+          "description": "Generalized Maxwell model · 11 solved states",
+          "url": "https://lab.haoming-luo.com/gallery/relaxation-en.html"
+        }
+      },
+      "exercise": 7,
+      "bundle": "Advanced",
+      "archive": {
+        "url": "https://lab.haoming-luo.com/gallery/relaxation-054.zip",
+        "bytes": 7845,
+        "sha256": "f83781ab2973c26002510b12437213c14140eb6b730578205b0c1b3aab2f4754"
+      },
+      "csv": {
+        "url": "https://lab.haoming-luo.com/gallery/relaxation.csv",
+        "bytes": 459,
+        "sha256": "730050b4b4075fb74cb0a6eccf516225b02ec7a573acbef7697e0eb2858c555d",
+        "columns": [
+          "time_s",
+          "agentfem_Pa",
+          "reference_Pa"
+        ],
+        "rows": 11
+      }
+    },
+    {
+      "id": "wave",
+      "type": "exercise",
+      "pages": {
+        "zh-CN": {
+          "title": "两端都在动，中点为什么不动？",
+          "topic": "08 / 自由杆的纵向驻波",
+          "description": "四套网格 · 沿杆读出位移",
+          "url": "https://lab.haoming-luo.com/gallery/wave.html"
+        },
+        "en": {
+          "title": "Why does the midpoint stay still?",
+          "topic": "08 / Longitudinal standing wave in a free bar",
+          "description": "Four meshes · probe axial displacement",
+          "url": "https://lab.haoming-luo.com/gallery/wave-en.html"
+        }
+      },
+      "exercise": 8,
+      "bundle": "Advanced",
+      "archive": {
+        "url": "https://lab.haoming-luo.com/gallery/wave-054.zip",
+        "bytes": 14076,
+        "sha256": "1739e48da3cfe624c0e826067cce59470ef0290b7afc9272b63db25d2214c9ad"
+      },
+      "csv": {
+        "url": "https://lab.haoming-luo.com/gallery/wave.csv",
+        "bytes": 22560,
+        "sha256": "5ee2c4a699ae846b82fcc9d65243ab3bef5c972410a0a435cf49604cc1333f2a",
+        "columns": [
+          "cells",
+          "steps",
+          "x_m",
+          "ux_mean_um",
+          "linear_um",
+          "global_relative_l2"
+        ],
+        "rows": 304
+      }
+    },
+    {
+      "id": "roof",
+      "type": "exercise",
+      "pages": {
+        "zh-CN": {
+          "title": "荷载向下，拱顶为什么反而上移？",
+          "topic": "09 / 筒形薄壳屋盖",
+          "description": "三维薄壳 · 跨中剖面",
+          "url": "https://lab.haoming-luo.com/gallery/roof.html"
+        },
+        "en": {
+          "title": "Why does the crown rise under a downward load?",
+          "topic": "09 / Scordelis–Lo shell roof",
+          "description": "3D shell · midspan section",
+          "url": "https://lab.haoming-luo.com/gallery/roof-en.html"
+        }
+      },
+      "exercise": 9,
+      "bundle": "Advanced",
+      "archive": {
+        "url": "https://lab.haoming-luo.com/gallery/roof-054.zip",
+        "bytes": 8140,
+        "sha256": "a97e3b996c45f3a37ccdfa9ef2df7f9243fb3314f69d362cb326b760580bdef1"
+      },
+      "csv": {
+        "url": "https://lab.haoming-luo.com/gallery/roof.csv",
+        "bytes": 192,
+        "sha256": "2e86329d85129bd0ed1967b275d3f1dc79ca676d182c40ccdbbc2d75a8eb98b3",
+        "columns": [
+          "divisions",
+          "quarter_triangles",
+          "crown_uz",
+          "free_edge_uz"
+        ],
+        "rows": 3
+      }
+    },
+    {
+      "id": "modes",
+      "type": "exercise",
+      "pages": {
+        "zh-CN": {
+          "title": "第三阶振型，为什么几乎看不到弯曲？",
+          "topic": "10 / 悬臂梁模态",
+          "description": "六阶振型 · 三组网格",
+          "url": "https://lab.haoming-luo.com/gallery/modes.html"
+        },
+        "en": {
+          "title": "Why does the third mode barely bend?",
+          "topic": "10 / Cantilever modes",
+          "description": "Six modes · three meshes",
+          "url": "https://lab.haoming-luo.com/gallery/modes-en.html"
+        }
+      },
+      "exercise": 10,
+      "bundle": "Dynamics",
+      "archive": {
+        "url": "https://lab.haoming-luo.com/gallery/modes-054.zip",
+        "bytes": 8484,
+        "sha256": "fb1df59579933961b11d055c98d62331c0c38b72a845c1be534396cc9a36b7ed"
+      },
+      "csv": {
+        "url": "https://lab.haoming-luo.com/gallery/modes.csv",
+        "bytes": 631,
+        "sha256": "f5aae1aeca9e73fb0ff88abf2c7447cd3afcbd8d533eebb2f4ce209b97b12569",
+        "columns": [
+          "nx",
+          "ny",
+          "mode",
+          "frequency_hz",
+          "dominant_motion"
+        ],
+        "rows": 18
+      }
+    },
+    {
+      "id": "harmonic",
+      "type": "exercise",
+      "pages": {
+        "zh-CN": {
+          "title": "每次耗能最多，功率就最大吗？",
+          "topic": "11 / 黏弹性谐响应",
+          "description": "力与位移 · 耗能与功率",
+          "url": "https://lab.haoming-luo.com/gallery/harmonic.html"
+        },
+        "en": {
+          "title": "Does the largest loop mean the most power?",
+          "topic": "11 / Viscoelastic harmonic response",
+          "description": "Force, displacement and cycle work",
+          "url": "https://lab.haoming-luo.com/gallery/harmonic-en.html"
+        }
+      },
+      "exercise": 11,
+      "bundle": "Dynamics",
+      "archive": {
+        "url": "https://lab.haoming-luo.com/gallery/harmonic-054.zip",
+        "bytes": 8836,
+        "sha256": "c144ee7abb81d19f867ec2dfa252fd50aac5590f13d4f29a76c2b996d7c13025"
+      },
+      "csv": {
+        "url": "https://lab.haoming-luo.com/gallery/harmonic.csv",
+        "bytes": 1665,
+        "sha256": "17c4360784eefabbb0e7ebd801733856718eec2da8d351219246e3075eae24be",
+        "columns": [
+          "frequency_hz",
+          "mesh_factor",
+          "real_m",
+          "imag_m",
+          "amplitude_mm",
+          "lag_deg",
+          "work_per_cycle_j",
+          "relative_difference_from_inertia_free_phasor"
+        ],
+        "rows": 12
+      }
+    },
+    {
+      "id": "scatter",
+      "type": "exercise",
+      "pages": {
+        "zh-CN": {
+          "title": "看不见的夹杂，能从波里找到吗？",
+          "topic": "12 / 弹性波散射",
+          "description": "双场同步回放 · 201 帧",
+          "url": "https://lab.haoming-luo.com/gallery/scatter.html"
+        },
+        "en": {
+          "title": "Can a wave reveal a hidden inclusion?",
+          "topic": "12 / Elastic wave scattering",
+          "description": "Two synchronized fields · 201 frames",
+          "url": "https://lab.haoming-luo.com/gallery/scatter-en.html"
+        }
+      },
+      "exercise": 12,
+      "bundle": "Dynamics",
+      "archive": {
+        "url": "https://lab.haoming-luo.com/gallery/scatter-054.zip",
+        "bytes": 24301,
+        "sha256": "0de1aba3a2665b2c20aa5b27e457b84becffaebddf474af340b6218a41c4e52b"
+      },
+      "csv": {
+        "url": "https://lab.haoming-luo.com/gallery/scatter.csv",
+        "bytes": 28832,
+        "sha256": "b45349c64640ad128770ad6ec6cd093fb7b3cf8fffc0e979df1c36998459c242",
+        "columns": [
+          "time_ps",
+          "uniform_ux_pm",
+          "uniform_uy_pm",
+          "inclusion_ux_pm",
+          "inclusion_uy_pm",
+          "difference_ux_pm",
+          "difference_uy_pm",
+          "max_abs_difference_ux_pm",
+          "max_abs_difference_uy_pm"
+        ],
+        "rows": 201
+      }
+    }
+  ]
+}

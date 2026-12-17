@@ -1,0 +1,33 @@
+# AgentFEM Lab
+
+> Finite element exercises, engineering case studies and interactive research demos. The classroom archives target AgentFEM 0.5.4. Recorded fields, analytical estimates and interactive reduced models are not new full finite element solves.
+
+## Getting started
+
+- [AgentFEM source and installation](https://github.com/haoming-luo/agentfem): See the repository for current installation requirements.
+- [First simulations](https://lab.haoming-luo.com/learn/en.html): Six introductory exercises with handouts in English, Chinese and French.
+- [Teaching kit](https://lab.haoming-luo.com/gallery/teach-en.html): Project archives, classroom activities and quizzes.
+- [Refinement checks](https://lab.haoming-luo.com/gallery/refinement-en.html): Error plots and an offline Python notebook.
+- [Catalog JSON](https://lab.haoming-luo.com/gallery/catalog.json): Bilingual page links and exercise archives, CSV columns and SHA-256 checksums.
+- [Datasets and models](https://lab.haoming-luo.com/open-science/): Research materials and data sources.
+
+## Simulations
+
+- [PIPE / ROM](https://lab.haoming-luo.com/open-science/pipe-lab/): Where would you put a damper? · 把阻尼器装在哪里？
+- [MORPH](https://lab.haoming-luo.com/morph/): Can a rod follow your sketch? · 软杆能弯成你画的形状吗？
+- [GINO](https://lab.haoming-luo.com/structural-design/): How light can a bracket be? · 支架还能减重多少？
+- [DENIM](https://lab.haoming-luo.com/material-memory/): Same strain, different stress? · 应变相同，应力也相同吗？
+- [NUMISHEET ’93](https://lab.haoming-luo.com/springback/): How far does the steel spring back? · [钢板冲压后会弹回多少？](https://lab.haoming-luo.com/springback/zh.html)
+- [HEX8 / 255 041](https://lab.haoming-luo.com/notes/composite-repair/): Did the damage field change? · [计算提速后，损伤分布变了吗？](https://lab.haoming-luo.com/notes/composite-repair/zh.html)
+- [01 / Cantilever deflection](https://lab.haoming-luo.com/gallery/beam-en.html): How far will this beam deflect? · [这根梁会下沉多少？](https://lab.haoming-luo.com/gallery/beam.html)
+- [02 / Thick cylinder under pressure](https://lab.haoming-luo.com/gallery/cylinder-en.html): How much does internal pressure expand a cylinder? · [内压会把圆筒撑大多少？](https://lab.haoming-luo.com/gallery/cylinder.html)
+- [03 / Steady conduction](https://lab.haoming-luo.com/gallery/steady-en.html): How hot is the centre of the plate? · [板的中间会有多热？](https://lab.haoming-luo.com/gallery/steady.html)
+- [04 / Transient conduction](https://lab.haoming-luo.com/gallery/transient-en.html): How does the plate warm up? · [它是怎样慢慢热起来的？](https://lab.haoming-luo.com/gallery/transient.html)
+- [05 / Column buckling](https://lab.haoming-luo.com/gallery/column-en.html): How much compression can a slender column carry? · [细杆能承受多大的压力？](https://lab.haoming-luo.com/gallery/column.html)
+- [06 / Auxetic honeycomb](https://lab.haoming-luo.com/gallery/honeycomb-en.html): Why does it get wider when stretched? · [为什么它越拉越宽？](https://lab.haoming-luo.com/gallery/honeycomb.html)
+- [07 / Stress relaxation](https://lab.haoming-luo.com/gallery/relaxation-en.html): Why does stress fall at fixed strain? · [拉伸停了，为什么应力还在下降？](https://lab.haoming-luo.com/gallery/relaxation.html)
+- [08 / Longitudinal standing wave in a free bar](https://lab.haoming-luo.com/gallery/wave-en.html): Why does the midpoint stay still? · [两端都在动，中点为什么不动？](https://lab.haoming-luo.com/gallery/wave.html)
+- [09 / Scordelis–Lo shell roof](https://lab.haoming-luo.com/gallery/roof-en.html): Why does the crown rise under a downward load? · [荷载向下，拱顶为什么反而上移？](https://lab.haoming-luo.com/gallery/roof.html)
+- [10 / Cantilever modes](https://lab.haoming-luo.com/gallery/modes-en.html): Why does the third mode barely bend? · [第三阶振型，为什么几乎看不到弯曲？](https://lab.haoming-luo.com/gallery/modes.html)
+- [11 / Viscoelastic harmonic response](https://lab.haoming-luo.com/gallery/harmonic-en.html): Does the largest loop mean the most power? · [每次耗能最多，功率就最大吗？](https://lab.haoming-luo.com/gallery/harmonic.html)
+- [12 / Elastic wave scattering](https://lab.haoming-luo.com/gallery/scatter-en.html): Can a wave reveal a hidden inclusion? · [看不见的夹杂，能从波里找到吗？](https://lab.haoming-luo.com/gallery/scatter.html)

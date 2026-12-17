@@ -42,9 +42,19 @@ if(q('#force')){
  function filter(){
  const id=tabs.some(x=>x.dataset.filter===location.hash.slice(1))?location.hash.slice(1):'all'
  tabs.forEach(t=>t.setAttribute('aria-pressed',t.dataset.filter===id))
- document.querySelectorAll('[data-type]').forEach(el=>el.hidden=id!=='all'&&id!==el.dataset.type)
+ const normalize=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+ const query=normalize(q('#search')?.value||'').trim().split(/\s+/).filter(Boolean)
+ let matches=0
+ document.querySelectorAll('[data-type]').forEach(el=>{
+  const haystack=normalize(el.dataset.search+' '+el.textContent)
+  el.hidden=(id!=='all'&&id!==el.dataset.type)||!query.every(term=>haystack.includes(term))
+  if(!el.hidden)matches++
+ })
+ if(q('#matches'))q('#matches').textContent=matches?(zh?matches+' 项':matches+(matches===1?' result':' results')):(zh?'未找到，请换个关键词或分类。':'No matches. Try a different term or category.')
  q('#lang').hash=id
  }
+ q('#search')?.addEventListener('input',filter)
+ window.addEventListener('pageshow',filter)
  tabs.forEach(t=>t.onclick=()=>{location.hash=t.dataset.filter});window.onhashchange=filter;filter()
 }
 document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{
