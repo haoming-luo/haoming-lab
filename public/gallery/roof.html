@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>筒形薄壳屋盖 · 荷载向下，拱顶为什么反而上移？ | AgentFEM Gallery</title><meta name="description" content="屋盖两端有横隔板，沿长度方向的两条直边没有支撑。切换到跨中剖面，看看拱顶和自由边往哪儿走。"><link rel="canonical" href="https://lab.haoming-luo.com/gallery/roof.html"><link rel="alternate" hreflang="zh-CN" href="https://lab.haoming-luo.com/gallery/roof.html"><link rel="alternate" hreflang="en" href="https://lab.haoming-luo.com/gallery/roof-en.html"><meta property="og:title" content="筒形薄壳屋盖 · 荷载向下，拱顶为什么反而上移？"><meta property="og:description" content="屋盖两端有横隔板，沿长度方向的两条直边没有支撑。切换到跨中剖面，看看拱顶和自由边往哪儿走。"><meta property="og:image" content="https://lab.haoming-luo.com/gallery/roof.png"><meta property="og:url" content="https://lab.haoming-luo.com/gallery/roof.html"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head><body><header><a href="index.html"><b>AgentFEM</b> / Gallery</a><nav><a href="../">Lab</a><a href="../learn/">教学讲义</a><a id="lang" href="roof-en.html">English</a></nav></header><main class="sheet"><small>09 / 筒形薄壳屋盖</small><h1>荷载向下，<wbr><span style="white-space:nowrap">拱顶却上移？</span></h1><p>屋盖两端有横隔板，沿长度方向的两条直边没有支撑。切换到跨中剖面，看看拱顶和自由边往哪儿走。</p>
+ <section class="panel">
+ <nav style="gap:8px"><button data-view="39">整体</button><button data-view="0">跨中剖面</button></nav>
+ <canvas id="roof" aria-label="跨中拱顶上移，自由边向内、向下移动。" style="display:block;width:100%;height:clamp(210px,42vw,400px);cursor:grab;touch-action:pan-y"></canvas>
+ <p hidden id="roof-error">未能加载位移数据，请刷新。</p>
+ <div class="row"><span style="color:#76f5dc">● 拱顶 +0.04525 m</span><span style="color:#ffb166">● 自由边 −0.30156 m</span></div>
+ <hr style="border:0;border-top:1px solid #35535b;margin:17px 0">
+ <div class="row"><label for="scale">变形显示倍率 <output id="factor" for="scale">×15</output></label><span>虚线：原始跨中轮廓</span></div>
+ <input id="scale" type="range" min="0" max="25" value="15" step="1">
+ <small>左右拖动旋转 · 0 为原形，1 为实际变形</small></section>
+ <p>看跨中剖面，两侧自由边下沉的同时也向内收。截面变窄，拱顶略微抬升。这里的位移方向取决于壳面的曲率和支承方式，不能只看荷载的方向。</p>
+ <nav><a class="btn" href="roof-054.zip">↓ 算例与复算脚本 · ZIP</a><a href="roof.csv" download>↓ CSV</a></nav>
+ <h2>自己算一次</h2><p id="prompt">用 AgentFEM 计算 Scordelis–Lo 屋盖。圆筒面长 50 m、半径 25 m、圆心角 80°、厚 0.25 m，E = 4.32×10⁸ Pa，ν = 0。沿曲面施加竖直向下的均布荷载 90 N/m²。曲端横隔板约束横向和竖向位移，轴向自由，两条直边自由。采用线弹性薄壳和四分之一对称模型，每个方向分别划分 8、16、32 份。比较跨中拱顶和自由边的竖向位移，向上为正。</p><button data-copy="prompt">复制题目</button>
+ <details><summary>三套网格的结果</summary>
+ <table style="width:100%;text-align:right;font-size:clamp(13px,2.5vw,17px);font-variant-numeric:tabular-nums;margin-top:20px"><thead><tr><th>划分数</th><th>拱顶 / m</th><th>自由边 / m</th></tr></thead>
+ <tbody><tr><td>8 × 8</td><td>+0.044812</td><td>-0.300516</td></tr><tr><td>16 × 16</td><td>+0.045119</td><td>-0.301077</td></tr><tr><td>32 × 32</td><td>+0.045252</td><td>-0.301556</td></tr></tbody></table>
+ <p>图中用 32 × 32 网格的角点位移镜像还原全屋盖。颜色表示竖向位移方向，倍率只改变显示。三套网格均由 AgentFEM 0.5.4 计算。</p>
+ <p>自由边跨中位移的常用数值参考为 −0.302 m，早期文献另有 −0.3086 m，两者都不是精确解析解。 <a href="https://doc.comsol.com/6.4/doc/com.comsol.help.models.sme.scordelis_lo_roof/scordelis_lo_roof.html">基准说明 ↗</a></p>
+ <p>解压后在配置好 AgentFEM、MUMPS 和 h5py 的环境中运行 python replay.py。仅用于核对线性薄壳响应。</p>
+ <a href="https://github.com/haoming-luo/agentfem/blob/v0.5.4/examples/elastic_shell_roof.py">原始示例 ↗</a></details><a href="index.html#class">← 课堂练习</a>
+ <script src="roof.js" defer></script></main><footer><a href="../open-science/">数据与模型 ↗</a><a href="https://github.com/haoming-luo/agentfem">AgentFEM · GitHub ↗</a><a href="https://github.com/haoming-luo/agentfem/discussions/6">分享你的仿真 ↗</a></footer></body></html>
