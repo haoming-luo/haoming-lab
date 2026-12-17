@@ -1,5 +1,6 @@
 const $=id=>document.getElementById(id);
 const entries={
+ steel:{path:'springback/?frame=71',en:'Steel springback · NUMISHEET ’93',zh:'钢板冲压回弹 · NUMISHEET ’93',note:['Ask which way the ends will move, then press Play. This is a replay of saved simulation results.','先让大家猜一猜：模具松开后，钢板两端往哪儿动？再点播放，查看仿真结果。']},
  memory:{path:'material-memory/',en:'Material memory · DENIM',zh:'材料记忆 · DENIM',note:['Explore loading histories and recorded model responses. This is not a material qualification test.','改变加载过程，查看已有模型结果。不用于材料性能鉴定。']},
  bracket:{path:'structural-design/',en:'Structural design · GINO',zh:'结构设计 · GINO',note:['The demo selects the nearest precomputed design; it does not run a neural operator or a new finite-element solve.','演示会匹配最接近的预计算方案，不在网页中运行神经算子或重新进行有限元计算。']},
  pipe:{path:'open-science/pipe-lab/',en:'Pipe vibration and dampers',zh:'管道振动与阻尼器',note:['Explore idealized linear component models. These results do not replace plant piping assessment.','体验理想化线性组件模型中的振动与减振，不替代电厂管道工程评估。']},
@@ -14,7 +15,7 @@ function render(){
  $('demo').setAttribute('aria-label',zh?'选择演示':'Choose a demo');
  for(const option of $('demo').options)option.textContent=entries[option.value][zh?'zh':'en'];
  const entry=entries[$('demo').value];
- const url='https://lab.haoming-luo.com/'+entry.path;
+ const url='https://lab.haoming-luo.com/'+(zh && entry===entries.steel?'springback/zh.html?frame=71':entry.path);
  const title=entry[zh?'zh':'en'];
  $('scope').textContent=entry.note[Number(zh)];
  $('direct').href=url;
@@ -26,4 +27,5 @@ $('language').onclick=()=>{zh=!zh;render()};
 $('demo').onchange=render;
 $('show').onclick=()=>{const frame=document.createElement('iframe');frame.src=$('direct').href;frame.title=entries[$('demo').value][zh?'zh':'en'];frame.allowFullscreen=true;$('preview').replaceChildren(frame);$('preview').hidden=false;};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('code').value);$('status').textContent=zh?'已复制。':'Copied.';}catch{$('code').focus();$('code').select();$('status').textContent=zh?'代码已选中，请按 ⌘C 或 Ctrl+C。':'Code selected. Press ⌘C or Ctrl+C.';}};
+if(new URLSearchParams(location.search).get('demo')==='steel')$('demo').value='steel';
 render();
