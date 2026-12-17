@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>复合材料补片修复仿真：算得快了，结果变了吗？ · AgentFEM 0.5.4</title><meta name="description" content="一块补片修复的复合材料板，25 万个单元，10 万步显式动力学计算。对照优化前后的 175 组场数据，看看提速有没有改变结果。">
+<link rel="canonical" href="https://lab.haoming-luo.com/notes/composite-repair/zh.html"><link rel="alternate" hreflang="en" href="https://lab.haoming-luo.com/notes/composite-repair/"><link rel="alternate" hreflang="zh-CN" href="https://lab.haoming-luo.com/notes/composite-repair/zh.html">
+<meta property="og:type" content="article"><meta property="og:title" content="复合材料补片修复仿真：算得快了，结果变了吗？"><meta property="og:description" content="一块补片修复的复合材料板，25 万个单元，10 万步显式动力学计算。对照优化前后的 175 组场数据，看看提速有没有改变结果。"><meta property="og:image" content="https://lab.haoming-luo.com/notes/composite-repair/damage.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../reading.css">
+<style>main{padding-top:36px}h1{line-height:1.2}figure img{border-radius:5px}figcaption{font-size:15px}dt{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}dd{height:13px;background:#263b40;margin:7px 0 20px}dd span{display:block;height:100%;background:var(--accent)}dd:first-of-type span{background:var(--warm)}dl{font-variant-numeric:tabular-nums}summary{cursor:pointer;color:var(--accent)}.references{font-size:16px}</style></head>
+<body><header><a href="../../open-science/?lang=zh">← AgentFEM Lab</a><a href="./">English</a></header>
+<main><div class="eyebrow">AGENTFEM 0.5.4　/　显式动力学</div>
+<h1>从四个多小时到 67 分钟，<br>损伤分布变了吗？</h1>
+<p class="lead">这块复合材料板做过补片修复。模拟四点弯曲时，补片边缘出现了几条深紫色的带子。计算提速后，这些地方的损伤值还和原来一样吗？</p>
+<figure><a href="damage.png"><img src="damage.png" width="1920" height="1080" alt="四点弯曲时圆形补片周边的纤维拉伸损伤分布"></a>
+<figcaption>原计算第 25 帧，0.1 秒。紫色越深，纤维拉伸损伤变量越大。它是无量纲的计算结果，不能把深色区域直接当作裂纹。</figcaption></figure>
+<h2>十万步计算，怎么比？</h2>
+<p>模型包含 255,041 个八节点六面体单元，每步推进 1 微秒。两次计时都从材料准备开始，包括建模、求解和导出。</p>
+<dl><dt>原计算<strong>4 h 08 min 52 s</strong></dt><dd><span style="width:100%"></span></dd>
+<dt>优化后的开发版<strong>1 h 06 min 48 s</strong></dt><dd><span style="width:26.84%"></span></dd></dl>
+<p>耗时减少了 73.2%。我们逐字节比对了 25 帧中的 <strong>175 组场数据</strong>，以及最后用于续算的 <strong>12 组数组</strong>，全部一致。这说明两次保存下来的结果相同，不能据此断言每一个中间步骤都完全一样。</p>
+<h2>和 0.5.3 相比，快了多少？</h2>
+<p>上面的原计算并不是专门为 0.5.3 做的对照。为单独比较版本，我们在同一台 Arm 架构的 Mac 上，从第 95,000 步恢复相同状态，各向前算 1,000 步。新版复用了几何信息，也减少了不必要的接触搜索，平均每步从 102.71 毫秒降到 37.00 毫秒。</p>
+<blockquote>2.78 倍是这 1,000 步的加速比，不是整项计算的加速比。</blockquote>
+<details><summary>查看四次计时和对照条件</summary>
+<p>按 A、B、B、A 的顺序分别启动四次进程。精度、步长、质量缩放、接触设置和线程配置相同；不计建模、读取续算数据和导出时间。</p>
+<table><thead><tr><th>版本</th><th>每步耗时 / ms</th></tr></thead><tbody><tr><td>A · 0.5.3</td><td>101.97 / 103.46</td></tr><tr><td>B · 0.5.4.dev0</td><td>36.64 / 37.36</td></tr></tbody></table>
+<p>在这段计算结束时，位移、速度、加速度、变形梯度、状态和应力数组逐字节一致。部分接触搜索的判断路径有变化，最后一步实际参与接触的点没有改变。</p></details>
+<h2>真做试验，板子会从这里坏吗？</h2>
+<p>单凭这组对照还不能下结论。两次计算都用了较大的质量缩放。要判断惯性是否影响结果，还需改变附加质量和加载速度，再把载荷–位移曲线及损伤位置与试验对照。这个修复算例公开了结果图和对照数据，未公开完整模型输入。</p>
+<div class="links"><a href="https://github.com/haoming-luo/agentfem/blob/v0.5.4/docs/internal/portable_explicit_performance.md#installed-comparison--2026-12-16">计时与核对记录 ↗</a><a href="https://github.com/haoming-luo/agentfem/releases/tag/v0.5.4">AgentFEM 0.5.4 ↗</a></div>
+<p class="references">想自己动手算一遍？ <a href="../../springback/zh.html?frame=71">钢板回弹案例提供了完整工程 →</a></p></main></body></html>

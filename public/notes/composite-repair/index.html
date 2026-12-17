@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Composite repair: what changed in a faster solve? · AgentFEM 0.5.4</title><meta name="description" content="A four-point bending case in AgentFEM: 255,041 elements, 100,000 explicit steps and 175 saved field arrays checked byte for byte.">
+<link rel="canonical" href="https://lab.haoming-luo.com/notes/composite-repair/"><link rel="alternate" hreflang="en" href="https://lab.haoming-luo.com/notes/composite-repair/"><link rel="alternate" hreflang="zh-CN" href="https://lab.haoming-luo.com/notes/composite-repair/zh.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Composite repair: what changed in a faster solve?"><meta property="og:description" content="A four-point bending case in AgentFEM: 255,041 elements, 100,000 explicit steps and 175 saved field arrays checked byte for byte."><meta property="og:image" content="https://lab.haoming-luo.com/notes/composite-repair/damage.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../reading.css">
+<style>main{padding-top:36px}h1{line-height:1.2}figure img{border-radius:5px}figcaption{font-size:15px}dt{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}dd{height:13px;background:#263b40;margin:7px 0 20px}dd span{display:block;height:100%;background:var(--accent)}dd:first-of-type span{background:var(--warm)}dl{font-variant-numeric:tabular-nums}summary{cursor:pointer;color:var(--accent)}.references{font-size:16px}</style></head>
+<body><header><a href="../../open-science/">← AgentFEM Lab</a><a href="zh.html">中文</a></header>
+<main><div class="eyebrow">AGENTFEM 0.5.4　/　EXPLICIT DYNAMICS</div>
+<h1>Four hours down to 67 minutes. Did the damage field change?</h1>
+<p class="lead">We bent a patched composite plate in a simulation. The dark bands around the patch caught our eye. To test the faster solver, we went back to the numbers behind the colours.</p>
+<figure><a href="damage.png"><img src="damage.png" width="1920" height="1080" alt="Fibre tensile damage around a circular patch under four-point bending"></a>
+<figcaption>Original run, frame 25 at 0.1 s. Darker purple indicates a higher dimensionless fibre tensile damage variable. This is a computed field, not a photograph of a crack.</figcaption></figure>
+<h2>What we compared across 100,000 steps</h2>
+<p>The model has 255,041 eight-node hexahedral elements. Each step advances the simulation by one microsecond. Both project timers cover material preparation, model setup, time integration and export.</p>
+<dl><dt>Earlier project run<strong>4 h 08 min 52 s</strong></dt><dd><span style="width:100%"></span></dd>
+<dt>Accelerated development build<strong>1 h 06 min 48 s</strong></dt><dd><span style="width:26.84%"></span></dd></dl>
+<p>We saved 25 frames. All <strong>175 field arrays</strong> and all <strong>12 final restart arrays</strong> were byte-for-byte identical. That is a 73.2% reduction in elapsed project time with matching saved results. It does not tell us that every intermediate calculation was identical.</p>
+<h2>How much faster was the new code?</h2>
+<p>The earlier full run was not a controlled 0.5.3 baseline. To isolate the version change we restarted at step 95,000 on one Arm Mac and timed the next 1,000 steps. The code reused geometry and avoided unnecessary contact searches. Time per step fell from 102.71 to 37.00 ms.</p>
+<blockquote>The 2.78× speedup applies to these 1,000 steps, not the entire job.</blockquote>
+<details><summary>Inspect the four timings and controls</summary>
+<p>Four separate processes in A–B–B–A order. Same precision, step size, mass scaling, contact settings and worker counts. Times exclude setup, restart import and export.</p>
+<table><thead><tr><th>Build</th><th>Runs · ms/step</th></tr></thead><tbody><tr><td>A · 0.5.3</td><td>101.97 / 103.46</td></tr><tr><td>B · 0.5.4.dev0</td><td>36.64 / 37.36</td></tr></tbody></table>
+<p>End-of-window displacement, velocity, acceleration, deformation gradient, state and stress arrays matched byte for byte. Some internal contact queries followed different paths without changing active contact points at the final step.</p></details>
+<h2>Would a real plate fail here?</h2>
+<p>These timings cannot answer that. Both runs used substantial mass scaling. To judge the physical prediction, we would vary the added mass and loading rate, then compare the load–displacement curve and damage locations with a test. The repair inputs are private; the image and measurements are public.</p>
+<div class="links"><a href="https://github.com/haoming-luo/agentfem/blob/v0.5.4/docs/internal/portable_explicit_performance.md#installed-comparison--2026-12-16">Timing protocol ↗</a><a href="https://github.com/haoming-luo/agentfem/releases/tag/v0.5.4">AgentFEM 0.5.4 ↗</a></div>
+<p class="references">Looking for a model you can run? <a href="../../springback/?frame=71">Try the public steel springback case →</a></p></main></body></html>
