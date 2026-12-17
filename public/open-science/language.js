@@ -2,6 +2,7 @@ const button = document.querySelector('#language');
 const elements = [...document.querySelectorAll('[data-i18n]')];
 const english = new Map(elements.map(el => [el, el.innerHTML]));
 const chinese = {
+  gallery:'仿真案例库 →',
   repair:'复合材料补片修复 · 计算提速后，损伤分布变了吗？ →',
   steel:'钢板冲压后会弹回多少？看仿真回放 →',
   examplesJump:'Python 数据示例 ↓',examplesTitle:'先用数据画一张图',examplesText:'下载脚本，按说明安装依赖，即可用已发布的数据复现结果图。不需要重新仿真或训练模型。',
@@ -26,6 +27,7 @@ function render() {
   document.querySelector('#repair').href = zh ? '../notes/composite-repair/zh.html' : '../notes/composite-repair/';
   document.querySelector('#steel').href = zh ? '../springback/zh.html' : '../springback/';
   document.documentElement.lang = zh ? 'zh-CN' : 'en';
+  document.querySelector('#gallery').href = zh ? '../gallery/' : '../gallery/en.html';
   for (const el of elements) el.innerHTML = zh ? chinese[el.dataset.i18n] : english.get(el);
   button.textContent = zh ? 'EN' : '中文';
   button.setAttribute('aria-label', zh ? 'Switch to English' : '切换为中文');
