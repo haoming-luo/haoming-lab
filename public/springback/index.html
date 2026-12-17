@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Steel springback after forming · NUMISHEET ’93 | AgentFEM</title><meta name="description" content="Replay 141 finite-element frames of the NUMISHEET ’93 draw-bend simulation. Compare the formed and released profiles and download the editable AgentFEM project.">
+<link rel="canonical" href="https://lab.haoming-luo.com/springback/"><link rel="alternate" hreflang="zh-CN" href="https://lab.haoming-luo.com/springback/zh.html"><link rel="alternate" hreflang="en" href="https://lab.haoming-luo.com/springback/">
+<meta property="og:title" content="Steel springback after forming · AgentFEM"><meta property="og:description" content="Replay 141 finite-element frames of the NUMISHEET ’93 draw-bend simulation. Compare the formed and released profiles and download the editable AgentFEM project."><meta property="og:image" content="https://lab.haoming-luo.com/springback/preview.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css"><script defer src="play.js"></script>
+<header><a href="../open-science/">← AgentFEM Lab</a><a id="lang" href="zh.html">中文</a></header>
+<main><small>AGENTFEM 0.5.4　 /　 NUMISHEET ’93</small>
+<h1>How far does steel spring back?</h1>
+<p>A punch draws a 0.78 mm steel strip down 70 mm. Watch the ends as the tools lift.</p>
+<article>
+<div class="bar"><strong id="stage"></strong><span id="count"></span></div>
+<canvas role="img" aria-label="Replay 141 finite-element frames of the NUMISHEET ’93 draw-bend simulation. Compare the formed and released profiles and download the editable AgentFEM project."></canvas>
+<div class="bar"><span><i>━</i> Steel profile　<b>┄</b> Full stroke</span><span>Grid: 20 mm</span></div>
+<input aria-label="Saved frame" type="range" min="1" max="141" value="141" disabled>
+<nav><button id="play" disabled>Play</button><button data-i="0">Start</button><button data-i="70">Full stroke</button><button data-i="140">Released</button></nav>
+</article>
+<p id="note">Recorded simulation · mirrored half-strip, true scale. Playback does not represent elapsed time.</p>
+<h2>The free tip drops 26.88 mm.</h2>
+<p>Switch between frames 71 and 141. The strip recovers some of its elastic deformation, but the bends remain. The right flange ends at −16.585° to the horizontal, measured between material positions 130 and 165 mm.</p>
+<p>These are simulation results, not experimental measurements. The profiles come from the 0.5.4 release archive (0.5.4rc1 run, 175 N holder force).</p>
+<footer><a href="https://github.com/haoming-luo/agentfem/releases/download/v0.5.4/AgentFEM-054-NUMISHEET93.zip">Project & fields · ZIP ↓</a><a href="https://github.com/haoming-luo/agentfem/tree/v0.5.4/examples/numisheet93_draw_bend">Inspect the model ↗</a><a href="https://haoming-luo.github.io/agentfem/release_054/">Methods & checks ↗</a></footer></main></html>

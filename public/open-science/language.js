@@ -2,6 +2,7 @@ const button = document.querySelector('#language');
 const elements = [...document.querySelectorAll('[data-i18n]')];
 const english = new Map(elements.map(el => [el, el.innerHTML]));
 const chinese = {
+  steel:'钢板冲压后会弹回多少？看仿真回放 →',
   examplesJump:'Python 数据示例 ↓',examplesTitle:'先用数据画一张图',examplesText:'下载脚本，按说明安装依赖，即可用已发布的数据复现结果图。不需要重新仿真或训练模型。',
   exampleMemory:'材料记忆 · 同样的应变，不同的应力 ↗',exampleHeat:'传热 · 比较三种加热方式 ↗',exampleRod:'软杆 · 比较不同平衡形状 ↗',examplePipe:'管道 · 比较不同阻尼系数 ↗',
   embedTitle:'把演示放进课堂',embedText:'课程页面或文章中也能使用这些交互演示。选好案例，复制嵌入代码即可。',embedLink:'选择演示 →',
@@ -21,6 +22,7 @@ const chinese = {
 let language = new URLSearchParams(location.search).get('lang') === 'zh' ? 'zh' : 'en';
 function render() {
   const zh = language === 'zh';
+  document.querySelector('#steel').href = zh ? '../springback/zh.html' : '../springback/';
   document.documentElement.lang = zh ? 'zh-CN' : 'en';
   for (const el of elements) el.innerHTML = zh ? chinese[el.dataset.i18n] : english.get(el);
   button.textContent = zh ? 'EN' : '中文';

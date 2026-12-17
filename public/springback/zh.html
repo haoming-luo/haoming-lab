@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>钢板冲压后的回弹 · NUMISHEET ’93 | AgentFEM</title><meta name="description" content="回放 NUMISHEET ’93 钢板拉弯仿真的 141 帧计算结果，对比冲压与卸载后的轮廓，下载可编辑的 AgentFEM 工程。">
+<link rel="canonical" href="https://lab.haoming-luo.com/springback/zh.html"><link rel="alternate" hreflang="zh-CN" href="https://lab.haoming-luo.com/springback/zh.html"><link rel="alternate" hreflang="en" href="https://lab.haoming-luo.com/springback/">
+<meta property="og:title" content="钢板冲压后的回弹 · AgentFEM"><meta property="og:description" content="回放 NUMISHEET ’93 钢板拉弯仿真的 141 帧计算结果，对比冲压与卸载后的轮廓，下载可编辑的 AgentFEM 工程。"><meta property="og:image" content="https://lab.haoming-luo.com/springback/preview.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css"><script defer src="play.js"></script>
+<header><a href="../open-science/?lang=zh">← AgentFEM Lab</a><a id="lang" href="index.html">English</a></header>
+<main><small>AGENTFEM 0.5.4　 /　 NUMISHEET ’93</small>
+<h1>模具松开后，钢板会弹回多少？</h1>
+<p>冲头将 0.78 mm 厚的钢板压下 70 mm。模具松开时，留意钢板两端。</p>
+<article>
+<div class="bar"><strong id="stage"></strong><span id="count"></span></div>
+<canvas role="img" aria-label="回放 NUMISHEET ’93 钢板拉弯仿真的 141 帧计算结果，对比冲压与卸载后的轮廓，下载可编辑的 AgentFEM 工程。"></canvas>
+<div class="bar"><span><i>━</i> 当前轮廓　<b>┄</b> 冲压到底</span><span>每格 20 mm</span></div>
+<input aria-label="仿真帧" type="range" min="1" max="141" value="141" disabled>
+<nav><button id="play" disabled>播放</button><button data-i="0">起始</button><button data-i="70">冲压到底</button><button data-i="140">卸载后</button></nav>
+</article>
+<p id="note">仿真结果回放 · 半板镜像显示，变形未放大。播放速度不代表实际加载速度。</p>
+<h2>卸载后，自由端下降了 26.88 mm。</h2>
+<p>来回切换第 71 帧和第 141 帧。卸载后，钢板发生弹性回复，弯曲处仍留有永久变形。取距对称线原长 130 和 165 mm 的两个点，测得右侧凸缘与水平线的夹角为 −16.585°。</p>
+<p>以上数值来自仿真，不是实测值。轮廓取自 0.5.4 发布包中的 0.5.4rc1 计算记录，压边力为 175 N。</p>
+<footer><a href="https://github.com/haoming-luo/agentfem/releases/download/v0.5.4/AgentFEM-054-NUMISHEET93.zip">工程与结果 · ZIP ↓</a><a href="https://github.com/haoming-luo/agentfem/tree/v0.5.4/examples/numisheet93_draw_bend">查看模型 ↗</a><a href="https://haoming-luo.github.io/agentfem/release_054/">方法与核验 ↗</a></footer></main></html>
