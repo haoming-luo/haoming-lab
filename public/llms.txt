@@ -12,6 +12,7 @@
 - [Catalog JSON](https://lab.haoming-luo.com/gallery/catalog.json): Bilingual page links and exercise archives, CSV columns and SHA-256 checksums.
 - [Datasets and models](https://lab.haoming-luo.com/open-science/): Research materials and data sources.
 - [External uses of AgentFEM data](https://lab.haoming-luo.com/open-science/#data-in-use): FormaMech cross-geometry study and AeroTwin heat dataset exploration notebook.
+- [Paired checks for engineering assistants](https://lab.haoming-luo.com/open-science/#paired-checks): Two FEM tasks, four runnable projects and numerical scoring scripts for reactions and heat transfer.
 - [Controlled heating](https://lab.haoming-luo.com/open-science/#heat): Compare three saved temperature histories and check the result across 64 scenarios.
 
 ## Simulations

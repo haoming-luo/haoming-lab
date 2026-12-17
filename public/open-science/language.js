@@ -2,6 +2,11 @@ const button = document.querySelector('#language');
 const elements = [...document.querySelectorAll('[data-i18n]')];
 const english = new Map(elements.map(el => [el, el.innerHTML]));
 const chinese = {
+  pairedTitle:'两份结果放反了，能看出来吗？',
+  pairedHeat:'把导热系数调到原来的两倍，板上 121 个采样点的温度都没变。可从右端传出去的热功率，却从 36 W 增到了 72 W。',
+  pairedTask:'先只把题目交给 AI。拿到答案后，用 Python 脚本核对：力学题看应力和支座反力，传热题看热流密度和总功率。',
+  pairedPrompt:'只下载题目（英文）↓', pairedFiles:'四个工程、参考答案与评分脚本 ↓', pairedDemo:'看力学演示 →',
+  pairedLimits:'包里的错误示例是人为改出来的。要确认 AI 是否真的算过，还得看工程文件和运行记录。',
   reuseTitle:'其他项目如何使用 AgentFEM 数据',
   reuseGeometry:'一个模型能预测三种零件的变形吗？',
   reuseStudy:'FormaMech 用 AgentFEM 的支架、直管和弯头数据，训练了一个能处理三种几何形状的模型。',
@@ -32,6 +37,7 @@ const chinese = {
 let language = new URLSearchParams(location.search).get('lang') === 'zh' ? 'zh' : 'en';
 function render() {
   const zh = language === 'zh';
+  document.querySelector('#paired-demo').href = zh ? '../gallery/plane.html' : '../gallery/plane-en.html';
   document.querySelector('#repair').href = zh ? '../notes/composite-repair/zh.html' : '../notes/composite-repair/';
   document.querySelector('#steel').href = zh ? '../springback/zh.html' : '../springback/';
   document.documentElement.lang = zh ? 'zh-CN' : 'en';

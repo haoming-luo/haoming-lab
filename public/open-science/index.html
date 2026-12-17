@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="heat.css">
   <link rel="stylesheet" href="reuse.css">
-  <script src="language.js?v=20261217-reuse" defer></script>
+  <script src="language.js?v=20261218-pairs" defer></script>
   <script src="heat.js" defer></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"CollectionPage","name":"AgentFEM Open Science","url":"https://lab.haoming-luo.com/open-science/","inLanguage":["en","zh-CN"],"description":"Open simulation datasets, neural constitutive models, structural surrogates, and interactive computational mechanics demos.","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://huggingface.co/datasets/HaomingLuo/AgentFEM-Material-Loading-Memory","name":"AgentFEM Material Loading Memory"},{"@type":"ListItem","position":2,"url":"https://huggingface.co/HaomingLuo/AgentFEM-DENIM","name":"AgentFEM DENIM"},{"@type":"ListItem","position":3,"url":"https://huggingface.co/datasets/HaomingLuo/AgentFEM-Bracket-Elasticity","name":"AgentFEM Bracket Elasticity"},{"@type":"ListItem","position":4,"url":"https://huggingface.co/datasets/HaomingLuo/AgentFEM-Controlled-Transient-Heat","name":"AgentFEM Controlled Transient Heat"}]}}
@@ -87,6 +87,18 @@
         </article>
       </div>
     </aside>
+    <section class="build" id="paired-checks" aria-labelledby="paired-title">
+      <p class="eyebrow">AGENTFEM 0.5.4 / VERIFICATION</p>
+      <h2 id="paired-title" data-i18n="pairedTitle">Could you spot two swapped results?</h2>
+      <p data-i18n="pairedHeat">Double the conductivity. The temperature at all 121 sample points stays the same, but the heat leaving the plate jumps from 36 to 72 W.</p>
+      <p data-i18n="pairedTask">Give your AI assistant the two tasks on their own. Then use the Python scripts to check stress and support reactions in one pair of runs, heat flux and power in the other.</p>
+      <div class="links">
+        <a download href="AgentFEM-Tasks-054.zip" data-i18n="pairedPrompt">Tasks only · English ↓</a>
+        <a download href="AgentFEM-Paired-Checks-054.zip" data-i18n="pairedFiles">Four projects, answers and scoring scripts ↓</a>
+        <a id="paired-demo" href="../gallery/plane-en.html" data-i18n="pairedDemo">See the mechanics example →</a>
+      </div>
+      <p data-i18n="pairedLimits">The controls use deliberately altered answers. A numerical match alone cannot tell you whether the assistant ran a solver.</p>
+    </section>
     <section class="build" id="data-examples" aria-labelledby="examples-title">
       <p class="eyebrow">PYTHON EXAMPLES</p>
       <h2 id="examples-title" data-i18n="examplesTitle">Make your first plot</h2>
