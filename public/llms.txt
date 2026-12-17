@@ -8,6 +8,7 @@
 - [First simulations](https://lab.haoming-luo.com/learn/en.html): Six introductory exercises with handouts in English, Chinese and French.
 - [Teaching kit](https://lab.haoming-luo.com/gallery/teach-en.html): Project archives, classroom activities and quizzes.
 - [Refinement checks](https://lab.haoming-luo.com/gallery/refinement-en.html): Error plots and an offline Python notebook.
+- [Plane stress vs plane strain](https://lab.haoming-luo.com/gallery/plane-en.html): Compare two verified displacement-controlled tests and their support reactions.
 - [Catalog JSON](https://lab.haoming-luo.com/gallery/catalog.json): Bilingual page links and exercise archives, CSV columns and SHA-256 checksums.
 - [Datasets and models](https://lab.haoming-luo.com/open-science/): Research materials and data sources.
 - [External uses of AgentFEM data](https://lab.haoming-luo.com/open-science/#data-in-use): FormaMech cross-geometry study and AeroTwin heat dataset exploration notebook.
