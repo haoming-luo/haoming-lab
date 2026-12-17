@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="heat.css">
   <link rel="stylesheet" href="reuse.css">
-  <script src="language.js?v=20261218-pairs" defer></script>
+  <script src="language.js?v=20261218-seminar" defer></script>
   <script src="heat.js" defer></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"CollectionPage","name":"AgentFEM Open Science","url":"https://lab.haoming-luo.com/open-science/","inLanguage":["en","zh-CN"],"description":"Open simulation datasets, neural constitutive models, structural surrogates, and interactive computational mechanics demos.","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://huggingface.co/datasets/HaomingLuo/AgentFEM-Material-Loading-Memory","name":"AgentFEM Material Loading Memory"},{"@type":"ListItem","position":2,"url":"https://huggingface.co/HaomingLuo/AgentFEM-DENIM","name":"AgentFEM DENIM"},{"@type":"ListItem","position":3,"url":"https://huggingface.co/datasets/HaomingLuo/AgentFEM-Bracket-Elasticity","name":"AgentFEM Bracket Elasticity"},{"@type":"ListItem","position":4,"url":"https://huggingface.co/datasets/HaomingLuo/AgentFEM-Controlled-Transient-Heat","name":"AgentFEM Controlled Transient Heat"}]}}
@@ -79,6 +79,7 @@
           <h3 data-i18n="reuseGeometry">Can one model handle brackets, straight pipes and elbows?</h3>
           <p data-i18n="reuseStudy">FormaMech trains a single model on three families of parts using the AgentFEM bracket and pipe datasets.</p>
           <a href="https://github.com/BBahtiri/formamech/blob/e74e18e3d42017f0d30dfe661b5d4a408f259445/scripts/studies_3d/study2_cross_geometry_3d.py#L10-L18" data-i18n="reuseCode">FormaMech · Study 2 code ↗</a>
+          <a href="https://gist.github.com/haoming-luo/3358ee8a17d403aa1e255fa9343f9e52" data-i18n="fieldChecks">AgentFEM · Check loads and displacement fields with NumPy ↗</a>
         </article>
         <article>
           <h3 data-i18n="reuseHeat">How is a temperature field stored in HDF5?</h3>
@@ -94,6 +95,7 @@
       <p data-i18n="pairedTask">Give your AI assistant the two tasks on their own. Then use the Python scripts to check stress and support reactions in one pair of runs, heat flux and power in the other.</p>
       <div class="links">
         <a download href="AgentFEM-Tasks-054.zip" data-i18n="pairedPrompt">Tasks only · English ↓</a>
+        <a download href="AgentFEM-Review-054.zip" data-i18n="reviewKit">Check a JSON answer · Python ↓</a>
         <a download href="AgentFEM-Paired-Checks-054.zip" data-i18n="pairedFiles">Four projects, answers and scoring scripts ↓</a>
         <a id="paired-demo" href="../gallery/plane-en.html" data-i18n="pairedDemo">See the mechanics example →</a>
       </div>
@@ -112,7 +114,7 @@
     </section>
     <section class="build" aria-labelledby="build-title"><p class="eyebrow">ABOUT AGENTFEM</p><h2 id="build-title" data-i18n="buildTitle">Run your own simulations</h2><p data-i18n="buildText">AgentFEM is open-source finite-element software built on FEniCSx. Set up and run models with Python or the command line, or connect an AI assistant through MCP.</p><div class="links"><a href="https://haoming-luo.github.io/agentfem/" data-i18n="docs">Documentation ↗</a><a href="https://github.com/haoming-luo/agentfem-mcp" data-i18n="agent">MCP integration ↗</a><a href="https://github.com/haoming-luo/agentfem/discussions" data-i18n="community">Questions & discussion ↗</a></div></section>
     <section class="build"><p class="eyebrow">LEARN WITH AGENTFEM</p><h2 data-i18n="learnTitle">A first simulation, step by step</h2><p data-i18n="learnText">Six exercises, from a cantilever beam to buckling and auxetic structures. Prompts, reference results and downloadable handouts in English, French and Chinese.</p><div class="links"><a href="../learn/en.html" id="learn-entry" data-i18n="learnLink">Start the exercises →</a><a href="../notes/denim/" data-i18n="noteLink">DENIM research note (Chinese) →</a></div></section>
-    <section class="build"><p class="eyebrow">FOR TEACHERS &amp; AUTHORS</p><h2 data-i18n="embedTitle">Use a demo in your course</h2><p data-i18n="embedText">Embed an interactive mechanics demo in a course page or article. Choose a demo and copy the HTML.</p><div class="links"><a href="./embed/" data-i18n="embedLink">Choose an embed →</a></div></section>
+    <section class="build" id="seminar"><p class="eyebrow">FOR TEACHERS &amp; AUTHORS</p><h2 data-i18n="embedTitle">Use a demo in your course</h2><p data-i18n="embedText">Embed an interactive mechanics demo in a course page or article. For an offline class, try three questions on heating time, work per cycle and heater power. The Python examples use saved results and need no extra packages.</p><div class="links"><a href="./embed/" data-i18n="embedLink">Choose an embed →</a><a download href="AgentFEM-Seminar-054.zip" data-i18n="seminarKit">Three offline exercises · English &amp; Chinese ↓</a></div></section>
   </main>
   <footer><a href="../">Haoming Luo · Lab</a><p data-i18n="foot">Code, data and models for computational mechanics.</p><a href="https://huggingface.co/HaomingLuo">Hugging Face ↗</a></footer>
 </body>
