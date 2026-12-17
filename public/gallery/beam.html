@@ -5,5 +5,13 @@
  <details><summary>查看参考结果</summary><h2>参考下沉量：0.383 mm</h2><img src="../learn/assets/beam.png" alt="悬臂梁位移云图，左端固定，右端向下受力；变形放大15倍。"><p>先看右端中点的位置，再看数值和单位。图中的变形放大了 15 倍，实际下沉只有约 0.38 mm。梁理论估算约 0.381 mm，可作为量级检查。</p><p>二维模型要把 10 mm 厚度计入总力换算：右端均布面力为 1 MPa。参考结果使用二次单元、80 × 8 网格；不把固定端角点的应力峰值当作强度结论。</p> <a download href="beam.csv">↓ 参考数据 · 0.5.4 CSV</a></details>
  <h2>再试一次</h2><p id="follow">把总力改成 400 N，其他不变，再算一次。比较两次端部下沉量及其比值，用梁理论解释结果。</p><button data-copy="follow">复制追问</button>
  <details><summary>如何判断结果</summary><p>在线弹性、小变形条件下，载荷翻倍，位移也应近似翻倍。你已经完成了第一次参数对比。</p></details>
-
+<details id="independent"><summary>两次计算的梁端挠度一样，整根梁就一样吗？</summary>
+<p>只改梁中间一个点的水平位移，梁端读数会变吗？试试用另一套程序核对整根梁。</p>
+<table style="width:100%;max-width:34rem;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right;font-size:clamp(14px,3.7vw,17px)">
+<caption style="text-align:left;padding-bottom:.5em">SciPy 复算 · 右端中点下挠量（mm）</caption>
+<thead><tr><th scope="col" style="text-align:left">网格</th><th scope="col">一次</th><th scope="col">二次</th></tr></thead>
+<tbody><tr style="border-top:1px solid var(--line)"><th scope="row" style="font-weight:400;text-align:left;padding:.3em 0">20 × 2</th><td>0.341053</td><td>0.382873</td></tr><tr style="border-top:1px solid var(--line)"><th scope="row" style="font-weight:400;text-align:left;padding:.3em 0">40 × 4</th><td>0.371499</td><td>0.383118</td></tr><tr style="border-top:1px solid var(--line)"><th scope="row" style="font-weight:400;text-align:left;padding:.3em 0">80 × 8</th><td>0.380152</td><td>0.383197</td></tr><tr style="border-top:1px solid var(--line)"><th scope="row" style="font-weight:400;text-align:left;padding:.3em 0">160 × 16</th><td>0.382432</td><td>0.383225</td></tr></tbody></table>
+<p>用 80 × 8 的二次四边形网格，SciPy 和 AgentFEM 算出的梁端下挠量均为 0.383197 mm。沿梁长取 81 列、梁高取 11 行，逐点核对水平和竖直位移，891 个采样点的分量差均小于 10⁻⁸ mm。</p>
+<p>表中换了网格，挠度仍在变化。两套程序在同一网格上吻合，不能据此判断离真实试验有多近。</p>
+<a download href="AgentFEM-Beam-Independent-054.zip">↓ 下载复算脚本与参考数据 · NumPy + SciPy</a></details>
  <div class="row"><a href="../learn/#beam">回到讲义</a><a href="cylinder.html">内压会把圆筒撑大多少？ →</a></div></main><footer><a href="../open-science/">数据与模型 ↗</a><a href="https://github.com/haoming-luo/agentfem">AgentFEM · GitHub ↗</a><a href="https://github.com/haoming-luo/agentfem/discussions/6">分享你的仿真 ↗</a></footer></body></html>
