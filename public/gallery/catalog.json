@@ -576,5 +576,11 @@
         "rows": 201
       }
     }
-  ]
+  ],
+  "references": {
+    "software": "https://doi.org/10.5281/zenodo.25298612",
+    "report": "https://doi.org/10.5281/zenodo.22847132",
+    "bibtex": "https://lab.haoming-luo.com/gallery/agentfem-054.bib",
+    "ris": "https://lab.haoming-luo.com/gallery/agentfem-054.ris"
+  }
 }
