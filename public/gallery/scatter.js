@@ -20,12 +20,12 @@
   $('receiver').textContent='('+x*5+', '+y*5+') nm'
   marks.forEach(m=>{m.style.left=x/240*100+'%';m.style.top=(1-y/48)*100+'%'})
   if(!field)return
-  const index=+frame.value*50*241+x
+  const index=x
   const a=field[index],b=field[index+(1+y)*241]
   ;[a,b,b-a].forEach((v,i)=>$('probe'+i).textContent=(v/10000).toFixed(4)+' pm')
  }
  function render(){
-  const offset=+frame.value*50*241
+  const offset=0
   $('stamp').textContent=saved[+frame.value].toFixed(2)+' ps'
   const limit=axis==='y'?2000:6000
   for(let c=0;c<3;c++){
@@ -44,53 +44,107 @@
   probe()
  }
  function stop(){
-  clearInterval(handle);playing=false
+  clearTimeout(handle);playing=false
   run.textContent=zh?'播放':'Play'
  }
+ const first=JSON.parse($('initial-fields')?.textContent||'{}')
+ const retry=$('retry')||document.createElement('button')
+ const stride=26*241
+ const pending=new Map()
+ let ticket=0
+ async function unpack(response,count){
+  const bytes=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+  if(bytes.byteLength!==count*stride*2)throw Error('size')
+  const d=new Int16Array(bytes)
+  for(let i=0;i<d.length;i++)if(i%241)d[i]+=d[i-1]
+  return d
+ }
+ function get(key,n){
+  const from=Math.floor(n/10)*10
+  const id=key+from
+  if(cache[id])return Promise.resolve(cache[id])
+  if(n===114&&first[key]){
+   const bytes=Uint8Array.from(atob(first[key]),c=>c.charCodeAt(0))
+   return unpack(new Response(bytes),1).catch(()=>{
+    delete first[key]
+    return get(key,n)
+   })
+  }
+  if(!pending.has(id)){
+   const task=(async()=>{
+    const controller=new AbortController()
+    const timer=setTimeout(()=>controller.abort(),20000)
+    try{
+     const resp=await fetch('fields/'+id+'.bin',{signal:controller.signal})
+     if(!resp.ok)throw Error('http')
+     return cache[id]=await unpack(resp,Math.min(10,201-from))
+    }finally{clearTimeout(timer)}
+   })()
+   pending.set(id,task)
+   task.then(()=>pending.delete(id),()=>pending.delete(id))
+  }
+  return pending.get(id)
+ }
+ const expanded=new Int16Array(50*241)
+ async function display(){
+  const n=+frame.value,key=axis,token=++ticket
+  retry.hidden=true
+  const wait=setTimeout(()=>{
+   if(token!==ticket)return
+   note.textContent=(zh?'加载第 '+(n+1)+' 帧，共 201 帧…':'Loading frame '+(n+1)+' of 201…')
+   field=null
+   ctx.forEach((c,i)=>{c.clearRect(0,0,241,49);$('probe'+i).textContent='—'})
+   $('stamp').textContent=saved[n].toFixed(2)+' ps'
+  },130)
+  try{
+   const part=await get(key,n)
+   if(token!==ticket)return
+   const offset=part.length===stride?0:n%10*stride
+   expanded.set(part.subarray(offset,offset+stride))
+   for(let j=26;j<50;j++)for(let i=0;i<241;i++)
+    expanded[j*241+i]=expanded[(50-j)*241+i]*(key==='x'?1:-1)
+   field=expanded
+   run.disabled=frame.disabled=false
+   note.textContent=''
+   render()
+   if(playing){
+    if(n===200){stop();share();return}
+    if(n%10===0||n===114)get(key,n+1).catch(()=>{})
+    if(n<190&&n%10<6)get(key,n-n%10+10).catch(()=>{})
+    clearTimeout(handle)
+    handle=setTimeout(()=>{frame.value=n+1;display()},50)
+   }
+  }catch{
+   if(token!==ticket)return
+   stop();field=null
+   ctx.forEach((c,i)=>{c.clearRect(0,0,241,49);$('probe'+i).textContent='—'})
+   $('stamp').textContent='—'
+   note.textContent=zh?'此帧未能加载。请重试，或下载下方 CSV。':'Could not load this frame. Retry or download the CSV.'
+   retry.hidden=false
+   frame.disabled=false
+   run.disabled=true
+  }finally{clearTimeout(wait)}
+ }
+ retry.onclick=()=>display()
  run.onclick=()=>{
   if(playing){stop();share();return}
   playing=true
   run.textContent=zh?'暂停':'Pause'
-  if(+frame.value===200){frame.value=0;render()}
-  handle=setInterval(()=>{
-   if(!field)return
-   frame.value=+frame.value+1
-   render()
-   if(+frame.value===200){stop();share()}
-  },50)
+  if(+frame.value===200)frame.value=0
+  display()
  }
- frame.oninput=()=>{stop();render();share()}
+ frame.oninput=()=>{stop();share();display()}
  document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();share()}})
- async function load(key){
-  const r=await fetch('scatter-'+key+'.bin')
-  if(!r.ok)throw Error()
-  const bytes=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
-  if(bytes.byteLength!==201*50*241*2)throw Error()
-  return new Int16Array(bytes)
- }
- async function select(key){
+ function select(key){
+  clearTimeout(handle)
   axis=key
   field=null
-  frame.disabled=run.disabled=true
+  run.disabled=true
   buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.axis===key))
-  note.textContent=zh?'正在读取位移场…':'Loading fields…'
-  ctx.forEach((c,i)=>{c.clearRect(0,0,241,49);$('probe'+i).textContent='—'})
   const lim=axis==='x'?'0.6':'0.2'
   $('low').textContent='−'+lim+' pm'
   $('high').textContent='+'+lim+' pm'
-  try{
-   const data=await(cache[key]??=load(key))
-   if(axis!==key)return
-   field=data
-   frame.disabled=run.disabled=false
-   note.textContent=''
-   render();share()
-  }catch{
-   delete cache[key]
-   if(axis!==key)return
-   stop()
-   note.textContent=zh?'读取失败。请用新版浏览器重试，或下载下方 CSV。':'Could not load the fields. Try a recent browser or download the CSV.'
-  }
+  share();display()
  }
  buttons.forEach(b=>b.onclick=()=>select(b.dataset.axis))
  $('outline').onchange=e=>$('inclusion').hidden=!e.target.checked
