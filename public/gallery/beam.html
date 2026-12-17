@@ -5,4 +5,5 @@
  <details><summary>查看参考结果</summary><h2>参考下沉量：0.383 mm</h2><img src="../learn/assets/beam.png" alt="悬臂梁位移云图，左端固定，右端向下受力；变形放大15倍。"><p>先看右端中点的位置，再看数值和单位。图中的变形放大了 15 倍，实际下沉只有约 0.38 mm。梁理论估算约 0.381 mm，可作为量级检查。</p><p>二维模型要把 10 mm 厚度计入总力换算：右端均布面力为 1 MPa。参考结果使用二次单元、80 × 8 网格；不把固定端角点的应力峰值当作强度结论。</p> <a href="../learn/assets/reference-results.json">Original · 0.4.0.dev0 · JSON</a></details>
  <h2>再试一次</h2><p id="follow">把总力改成 400 N，其他不变，再算一次。比较两次端部下沉量及其比值，用梁理论解释结果。</p><button data-copy="follow">复制追问</button>
  <details><summary>如何判断结果</summary><p>在线弹性、小变形条件下，载荷翻倍，位移也应近似翻倍。你已经完成了第一次参数对比。</p></details>
+
  <div class="row"><a href="../learn/#beam">回到讲义</a><a href="cylinder.html">内压会把圆筒撑大多少？ →</a></div></main><footer><a href="../open-science/">数据与模型 ↗</a><a href="https://github.com/haoming-luo/agentfem">AgentFEM · GitHub ↗</a><a href="https://github.com/haoming-luo/agentfem/discussions/6">分享你的仿真 ↗</a></footer></body></html>

@@ -1,4 +1,19 @@
 const q=s=>document.querySelector(s),zh=document.documentElement.lang==='zh-CN'
+if(q('#seconds')){
+ const errors=JSON.parse(q('#time-step').dataset.error)
+ function display(t){
+ q('#stamp').textContent=t+' s'
+ q('#seconds').value=t
+ document.querySelectorAll('.reading').forEach((el,i)=>{
+ const value=errors[i][t/10]
+ el.textContent=value.toFixed(4)+' °C'
+ document.querySelectorAll('.error-bar')[i].style.width=(value*100)+'%'
+ })
+ }
+ q('#seconds').oninput=e=>display(+e.target.value)
+ document.querySelectorAll('[data-time]').forEach(btn=>btn.onclick=()=>display(+btn.dataset.time))
+ display(100)
+}
 if(q('#force')){
  const show=()=>{
  const f=Number(q('#force').value),d=f*200**3/(3*210000*(10*20**3/12))

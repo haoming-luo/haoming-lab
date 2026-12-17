@@ -5,4 +5,5 @@
  <details><summary>查看参考结果</summary><h2>欧拉临界载荷：10.795 kN</h2><img src="../learn/assets/column.png" alt="实际计算的压杆载荷—侧向位移曲线，并标出理想直杆的欧拉临界载荷。"><p>接近这个载荷时，侧向位移增长明显加快。有初始弯曲的杆会平滑地弯下去，不会在某一点突然从完全笔直跳到弯曲。</p><p>需要支持几何非线性和平面应力 StVK 材料的新版 AgentFEM。使用二次单元和逐步加载；初始弯曲是无应力几何，不是预先施加的位移。右端不能规定整面相同的轴向位移，否则会限制转动、改变临界载荷。该例是理想弹性稳定性教学，不包含钢材屈服。 参考计算采用 N、mm、MPa 单位，80×4 二次网格、4 阶积分，牛顿绝对残差容差 1e-7；临界前最大载荷为 10.7 kN。</p></details>
  <h2>再试一次</h2><p id="follow">把初始弯曲幅值从 0.1 mm 改成 0.2 mm，其他条件不变。将两条载荷—侧向位移曲线画在同一张图上，比较相同载荷下的弯曲程度。</p><button data-copy="follow">复制追问</button>
  <details><summary>如何判断结果</summary><p>初始弯曲会影响受压时的侧向位移；欧拉公式给出的是理想直杆的临界值。</p></details>
+
  <div class="row"><a href="../learn/#column">回到讲义</a><a href="honeycomb.html">为什么它越拉越宽？ →</a></div></main><footer><a href="../open-science/">数据与模型 ↗</a><a href="https://github.com/haoming-luo/agentfem">AgentFEM · GitHub ↗</a><a href="https://github.com/haoming-luo/agentfem/discussions/6">分享你的仿真 ↗</a></footer></body></html>
