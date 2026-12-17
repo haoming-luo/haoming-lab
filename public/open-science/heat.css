@@ -1,0 +1,16 @@
+.heat-plot {margin:32px 0;min-width:0;font-variant-numeric:tabular-nums;color:#b8cbcf}
+.heat-plot figcaption,.heat-plot label {font-size:14px;line-height:1.5}
+.heat-values {display:flex;justify-content:space-between;font-size:14px;margin:16px 0 8px;color:#efb371}
+.heat-values div:nth-child(2) {color:#e1edee}
+.heat-values div:last-child {color:#71dcda}
+.heat-values strong {display:block;font-weight:500;font-size:clamp(18px,2vw,25px);margin-top:3px}
+.heat-plot svg {display:block;height:auto;width:100%;margin:6px 0 10px}
+.heat-plot svg text {letter-spacing:0;font-size:17px;fill:#b4c9cc}
+.heat-plot label {display:flex;justify-content:space-between}
+.heat-plot output {color:#efffff}
+.heat-plot input {width:calc(87.39% + 14px);margin:0 0 0 calc(8.26% - 7px);height:34px;cursor:ew-resize;accent-color:#8be1e4}
+.heat-plot small {display:block;font-size:11px;line-height:1.6;color:#96aeb5;overflow-wrap:anywhere}
+.heat .detail {font-size:14px!important;color:#acc2c7!important;line-height:1.6}
+@media(max-width:760px){.heat-plot {max-width:500px;width:100%;margin:32px auto}.heat-plot svg text {font-size:19px}}
+.heat h3 {font-size:clamp(28px, min(3.6vw, 9vw),48px);text-wrap:balance}
+@media(max-width:760px){.heat h3 {font-size:clamp(28px,9vw,36px)}}

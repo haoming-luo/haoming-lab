@@ -14,7 +14,9 @@
   <meta property="og:image" content="https://lab.haoming-luo.com/assets/bracket-hero.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="style.css">
-  <script src="language.js?v=20261217-repair" defer></script>
+  <link rel="stylesheet" href="heat.css">
+  <script src="language.js?v=20261217-heat" defer></script>
+  <script src="heat.js" defer></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"CollectionPage","name":"AgentFEM Open Science","url":"https://lab.haoming-luo.com/open-science/","inLanguage":["en","zh-CN"],"description":"Open simulation datasets, neural constitutive models, structural surrogates, and interactive computational mechanics demos.","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://huggingface.co/datasets/HaomingLuo/AgentFEM-Material-Loading-Memory","name":"AgentFEM Material Loading Memory"},{"@type":"ListItem","position":2,"url":"https://huggingface.co/HaomingLuo/AgentFEM-DENIM","name":"AgentFEM DENIM"},{"@type":"ListItem","position":3,"url":"https://huggingface.co/datasets/HaomingLuo/AgentFEM-Bracket-Elasticity","name":"AgentFEM Bracket Elasticity"},{"@type":"ListItem","position":4,"url":"https://huggingface.co/datasets/HaomingLuo/AgentFEM-Controlled-Transient-Heat","name":"AgentFEM Controlled Transient Heat"}]}}
   </script>
@@ -42,9 +44,22 @@
         <div class="art" aria-hidden="true"><img src="../assets/bracket-hero-small.webp" alt="" width="600" height="700" loading="lazy"></div>
         <div class="copy"><p class="index">02 / STRUCTURAL DESIGN</p><h3 data-i18n="structureTitle">How much lighter<br>could it be?</h3><p data-i18n="structureText">Removing material saves weight, but changes how a bracket deforms. Try different designs under the same load, or use the paired geometry and field data to train your own surrogate.</p><p class="detail" data-i18n="structureDetail">GINO-based models · 3D brackets · Precomputed demo results</p><div class="links"><a href="../structural-design/" data-i18n="demo">Try the demo →</a><a href="https://huggingface.co/datasets/HaomingLuo/AgentFEM-Bracket-Elasticity" data-i18n="data">Dataset ↗</a><a href="https://huggingface.co/HaomingLuo/AgentFEM-GINO-Bracket-128" data-i18n="model">Model ↗</a></div></div>
       </article>
-      <article class="resource heat">
-        <div class="art branching" aria-hidden="true"><svg viewBox="0 0 600 430" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="warm" x2="1" y2="0"><stop stop-color="#8be1e4"/><stop offset="1" stop-color="#dcab70"/></linearGradient></defs><path class="grid" d="M70 85H540M70 170H540M70 255H540M70 340H540M70 70V355M190 70V355M310 70V355M430 70V355M540 70V355"/><path class="path" d="M70 320C145 320 184 238 265 210"/><path class="path warm" d="M265 210C340 180 418 111 540 87"/><path class="path mid" d="M265 210C350 187 445 187 540 190"/><path class="path cool" d="M265 210C340 228 408 293 540 300"/><circle cx="265" cy="210" r="7" fill="#e6f2f2"/><path class="marker" d="M265 74V340"/><text x="80" y="393">ONE STATE</text><text x="365" y="393">THREE FUTURES</text></svg></div>
-        <div class="copy"><p class="index">03 / CONTROLLED HEAT</p><h3 data-i18n="heatTitle">What happens when<br>the heating changes?</h3><p data-i18n="heatText">Start from the same temperature field, then keep heating, reduce power, or switch the source off. Use the resulting temperature histories to train a model that accounts for these changes.</p><p class="detail" data-i18n="heatDetail">64 scenarios · 192 trajectories · Temperature fields, controls & sensor readings</p><div class="links"><a href="https://huggingface.co/datasets/HaomingLuo/AgentFEM-Controlled-Transient-Heat" data-i18n="heatCta">View the dataset ↗</a></div></div>
+      <article id="heat" class="resource heat">
+        <figure class="heat-plot">
+          <figcaption data-i18n="heatCaption">Peak temperature rise · One simulation, three power settings</figcaption>
+          <div class="heat-values"><div>100%<strong>56.52 K</strong></div><div>40%<strong>37.06 K</strong></div><div>0%<strong>24.10 K</strong></div></div>
+          <svg viewBox="0 0 460 214" aria-hidden="true">
+            <path class="grid" d="M38 12H440M38 68H440M38 124H440M38 180H440M38 12V180M440 12V180"/>
+            <path class="marker" d="M239 12V180"/>
+            <g text-anchor="end"><text x="30" y="17">60</text><text x="30" y="73">40</text><text x="30" y="129">20</text><text x="30" y="185">0</text></g>
+            <text x="38" y="205">0 s</text><text x="239" y="205" text-anchor="middle">300 s</text><text x="440" y="205" text-anchor="end">600 s</text>
+            <g id="heat-lines"></g>
+          </svg>
+          <label for="heat-time"><span data-i18n="heatTime">Time · Power changes at 300 s</span> <output for="heat-time">600 s</output></label>
+          <input type="range" min="0" max="600" value="600" step="10" id="heat-time">
+          <small><a href="https://huggingface.co/datasets/HaomingLuo/AgentFEM-Controlled-Transient-Heat">Haoming Luo · AgentFEM T3 v1 · 06f253401100e56f1a2b</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
+        </figure>
+        <div class="copy"><p class="index">03 / CONTROLLED HEAT</p><h3 data-i18n="heatTitle">Cut power to 40%.<br>Will the plate cool?</h3><p data-i18n="heatText">We reduce power at 300 s. The peak temperature dips, then rises past its previous level within 30 seconds. Drag the slider to compare that brief dip with a complete shutdown.</p><p class="detail" data-i18n="heatDetail">At 600 s, peak temperature rise at 40% power is 66% of that at full power (median across 64 scenarios).</p><div class="links"><a href="https://gist.github.com/haoming-luo/e4eb2fbeed7346ce23a3db089d7b8e69" data-i18n="heatCheck">Check the numbers in Python ↗</a><a href="https://huggingface.co/datasets/HaomingLuo/AgentFEM-Controlled-Transient-Heat" data-i18n="heatCta">Dataset ↗</a></div></div>
       </article>
       <article class="resource pipe">
         <div class="art" aria-hidden="true"><img src="./pipe-lab/preview.png" alt="" width="1440" height="900" loading="lazy"></div>

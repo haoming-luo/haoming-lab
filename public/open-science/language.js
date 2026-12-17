@@ -18,7 +18,8 @@ const chinese = {
   memoryTitle:'金属也有<br>“记忆”？',memoryText:'变形相同，之前的受力过程不同，应力也可能不同。在这里改变加载过程，看看 DENIM 如何预测这种差别。',memoryDetail:'DENIM · 弹塑性仿真数据 · 神经本构模型',
   demo:'体验案例 →',data:'数据集 ↗',model:'模型 ↗',
   structureTitle:'支架还能<br>减轻多少？',structureText:'承受相同载荷，少用一些材料，支架会多变形多少？调整结构试一试，也可以用配套数据训练自己的预测模型。',structureDetail:'GINO 系列模型 · 三维支架 · 网页展示预计算结果',
-  heatTitle:'换种加热方式，<br>温度怎么变？',heatText:'初始温度分布相同，分别采用继续加热、降低功率和关闭热源三种操作。这组数据记录了三种操作之后的温度变化，可用于训练温度预测模型。',heatDetail:'64 个工况 · 192 组温度变化记录 · 含控制记录和测点读数',heatCta:'查看数据集 ↗',
+  heatTitle:'功率降到四成，<br>板子就会降温吗？',heatText:'加热 300 秒后调低功率，板上的最高温度先降了一点，30 秒后就超过了调节前的温度。拖动时间轴，看看直接关掉热源又会怎样。',heatDetail:'到第 600 秒，四成功率下的最高温升仍有全功率下的 66%（64 组工况的比值中位数）。',heatCta:'数据集 ↗',
+  heatCaption:'最高温升 · 同一工况下的三种加热功率',heatTime:'时间 · 第 300 秒调节功率',heatCheck:'用 Python 核对结果 ↗',
   buildTitle:'想算自己的问题？',buildText:'AgentFEM 基于 FEniCSx 开发，代码开源。你可以用 Python 或命令行建立和运行有限元模型，也可以通过 MCP 接入 AI 助手。',docs:'使用文档 ↗',agent:'接入 AI 助手 ↗',community:'讨论与反馈 ↗',foot:'代码、数据和模型，欢迎使用与交流。'
 };
 let language = new URLSearchParams(location.search).get('lang') === 'zh' ? 'zh' : 'en';
