@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>网格加密，误差降了多少？ | AgentFEM Gallery</title><meta name="description" content="用驻波和薄壳的计算结果比较误差，也可以粘贴自己的数据。"><link rel="canonical" href="https://lab.haoming-luo.com/gallery/refinement.html"><link rel="alternate" hreflang="zh-CN" href="https://lab.haoming-luo.com/gallery/refinement.html"><link rel="alternate" hreflang="en" href="https://lab.haoming-luo.com/gallery/refinement-en.html"><meta property="og:title" content="网格加密，误差降了多少？"><meta property="og:description" content="用驻波和薄壳的计算结果比较误差，也可以粘贴自己的数据。"><meta property="og:image" content="https://lab.haoming-luo.com/gallery/roof.png"><meta property="og:url" content="https://lab.haoming-luo.com/gallery/refinement.html"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head><body><header><a href="index.html"><b>AgentFEM</b> / Gallery</a><nav><a href="../">Lab</a><a href="../learn/">教学讲义</a><a id="lang" href="refinement-en.html">English</a></nav></header><main class="sheet"><small>AGENTFEM 0.5.4 / 计算核验</small><h1>网格加密，误差降了多少？</h1><p>用驻波和薄壳的计算结果比较误差，也可以粘贴自己的数据。</p>
+<style>
+#check table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:right}#check td,#check th{padding:8px 2px;border-bottom:1px solid var(--line)}#check tr>:first-child{text-align:left}#check th{font-size:14px}#check .tabs{border:0;padding:0}#check textarea{width:100%;padding:12px;background:#091114;color:inherit;font:16px/1.6 monospace;border:1px solid #486268}#check svg{max-width:590px;margin:auto}#check [hidden]{display:none}#check .tabs button{flex:auto}#check output{display:block;margin-top:14px}#check p{margin:14px 0}#check td{overflow-wrap:anywhere}
+</style>
+<section id="check" class="panel">
+<nav class="tabs"><button data-case="wave">纵向驻波</button><button data-case="roof">薄壳屋盖</button><button data-case="own">我的数据</button></nav>
+<div id="wave-note"><p>0.7 s 时的轴向位移与小振幅解比较。杆分成 N 格，时间步数为 16N。</p></div>
+<div id="roof-note" hidden><p>四分之一屋盖每个方向划分 N 份。用同一组自由边跨中位移，换一个数值参考值试试。</p><nav>参考位移 <button data-ref="-0.302">−0.302 m</button><button data-ref="-0.3086">−0.3086 m</button></nav></div>
+<div id="own-note" hidden><p><label for="numbers">每行填两列：每个方向的划分数 N、相对误差（0.01 表示 1%）。按 N 递增，输入 2–12 行，用逗号或空格分隔。下方是示例。</label></p><textarea id="numbers" rows="4" spellcheck="false" maxlength="1600">10, 0.04
+20, 0.01
+40, 0.0025</textarea><small>数据只在此页处理，不上传。</small></div>
+<output id="finding" aria-live="polite"></output>
+<div id="results"><svg id="trend" role="img" aria-label="相对误差随划分数变化，双对数坐标" viewBox="0 0 400 172"></svg>
+<table><thead><tr><th>N</th><th>相对误差</th><th>局部斜率 p</th></tr></thead><tbody></tbody></table>
+<p id="scope"></p><nav><a id="csv" class="btn" download="refinement.csv">↓ CSV</a><a id="back">查看原算例 ↗</a></nav></div></section>
+<h2>怎样读这张表？</h2>
+<p>相邻两行的 p = ln(前次误差 / 本次误差) / ln(本次 N / 前次 N)。N 加倍时，p = 2 表示误差降到原来的四分之一。误差为零时不计算斜率。</p>
+<p>驻波用全场位移差的离散二范数除以参考场的二范数。薄壳用位移差的绝对值除以参考位移的绝对值。</p>
+<p>例如，32 × 32 的屋盖模型算得自由边位移 −0.301556 m。以 −0.302 m 为参考，相差 0.147%；以 −0.3086 m 为参考，相差 2.283%。复现实验时，请写明参考值的出处。 <a href="https://doc.comsol.com/6.4/doc/com.comsol.help.models.sme.scordelis_lo_roof/scordelis_lo_roof.html">基准资料 ↗</a></p>
+<nav><a href="refinement.ipynb" download>↓ Python Notebook</a><a href="wave.csv" download>驻波 CSV</a><a href="roof.csv" download>薄壳 CSV</a></nav>
+<script type="application/json" id="examples">{"wave":[[20,0.0027139659967545604],[40,0.0007096788421318666],[80,0.0002085711499961691],[160,0.00008335930614422476]],"roof":[[8,-0.3005163256845254],[16,-0.3010766219268976],[32,-0.30155601397651327]]}</script><script defer src="refinement.js"></script></main><footer><a href="../open-science/">数据与模型 ↗</a><a href="https://github.com/haoming-luo/agentfem">AgentFEM · GitHub ↗</a><a href="https://github.com/haoming-luo/agentfem/discussions/6">分享你的仿真 ↗</a></footer></body></html>
