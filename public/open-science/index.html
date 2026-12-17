@@ -15,7 +15,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="heat.css">
-  <script src="language.js?v=20261217-heat" defer></script>
+  <link rel="stylesheet" href="reuse.css">
+  <script src="language.js?v=20261217-reuse" defer></script>
   <script src="heat.js" defer></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"CollectionPage","name":"AgentFEM Open Science","url":"https://lab.haoming-luo.com/open-science/","inLanguage":["en","zh-CN"],"description":"Open simulation datasets, neural constitutive models, structural surrogates, and interactive computational mechanics demos.","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://huggingface.co/datasets/HaomingLuo/AgentFEM-Material-Loading-Memory","name":"AgentFEM Material Loading Memory"},{"@type":"ListItem","position":2,"url":"https://huggingface.co/HaomingLuo/AgentFEM-DENIM","name":"AgentFEM DENIM"},{"@type":"ListItem","position":3,"url":"https://huggingface.co/datasets/HaomingLuo/AgentFEM-Bracket-Elasticity","name":"AgentFEM Bracket Elasticity"},{"@type":"ListItem","position":4,"url":"https://huggingface.co/datasets/HaomingLuo/AgentFEM-Controlled-Transient-Heat","name":"AgentFEM Controlled Transient Heat"}]}}
@@ -71,6 +72,21 @@
       <div class="copy"><p class="index">05 / SOFT ROD DESIGN</p><h3 id="morph-title" data-i18n="morphTitle">Draw a shape.<br>Find the actuation.</h3><p data-i18n="morphText">Drag a target or draw a curve. Explore how a flexible rod can approach it, with adjustable actuation zones and a controlled base rotation.</p><p class="detail" data-i18n="morphDetail">Planar soft rods · Quasi-static mechanics · Shape and inverse-design data</p><div class="links"><a href="../morph/" data-i18n="demo">Try the demo →</a><a href="https://huggingface.co/datasets/HaomingLuo/AgentFEM-Programmable-Soft-Rods" data-i18n="data">Dataset ↗</a><a href="https://huggingface.co/HaomingLuo/AgentFEM-Morph-Rod-Surrogates" data-i18n="model">Model ↗</a></div></div>
     </section>
     <section class="build" aria-labelledby="collections-title"><p class="eyebrow">RESEARCH COLLECTIONS</p><h2 id="collections-title" data-i18n="collectionsTitle">Find data for your problem</h2><div class="links"><a href="https://huggingface.co/collections/HaomingLuo/agentfem-material-memory-and-denim-6ab60748c732154111e7b0a8" data-i18n="collectionMemory">Material memory ↗</a><a href="https://huggingface.co/collections/HaomingLuo/agentfem-elasticity-data-and-surrogate-baselines-6adf9df57cc650a0db9f9204" data-i18n="collectionElasticity">Elasticity ↗</a><a href="https://huggingface.co/collections/HaomingLuo/agentfem-heat-transfer-and-thermal-response-6adf9df3682ef083ed1d218b" data-i18n="collectionHeat">Heat transfer ↗</a><a href="https://huggingface.co/collections/HaomingLuo/agentfem-structural-dynamics-and-virtual-sensing-6adf9df9d3216284cfc36617" data-i18n="collectionDynamics">Dynamics &amp; virtual sensing ↗</a><a href="https://huggingface.co/collections/HaomingLuo/agentfem-pipe-assembly-and-vibration-6adf9abbff664d4fdbcbb62a" data-i18n="collectionPipe">Pipe assembly ↗</a><a href="https://huggingface.co/collections/HaomingLuo/agentfem-soft-rod-shape-and-inverse-design-6adf9abdaaf7fa9377e0f606" data-i18n="collectionRod">Soft rod design ↗</a></div></section>
+    <aside id="data-in-use" aria-labelledby="reuse-title">
+      <h2 class="eyebrow" id="reuse-title" data-i18n="reuseTitle">AgentFEM data in other projects</h2>
+      <div>
+        <article>
+          <h3 data-i18n="reuseGeometry">Can one model handle brackets, straight pipes and elbows?</h3>
+          <p data-i18n="reuseStudy">FormaMech trains a single model on three families of parts using the AgentFEM bracket and pipe datasets.</p>
+          <a href="https://github.com/BBahtiri/formamech/blob/e74e18e3d42017f0d30dfe661b5d4a408f259445/scripts/studies_3d/study2_cross_geometry_3d.py#L10-L18" data-i18n="reuseCode">FormaMech · Study 2 code ↗</a>
+        </article>
+        <article>
+          <h3 data-i18n="reuseHeat">How is a temperature field stored in HDF5?</h3>
+          <p data-i18n="reuseNotebook">AeroTwin opens the AgentFEM transient heat dataset and inspects the mesh and the 61 saved temperature fields in each trajectory.</p>
+          <a href="https://github.com/saroswatdas/AeroTwin/blob/623b1f57188f8b6521ebe2ffd33b7d15d7dca148/notebooks/01_dataset_exploration.ipynb" data-i18n="reuseRead">AeroTwin · Exploration notebook ↗</a>
+        </article>
+      </div>
+    </aside>
     <section class="build" id="data-examples" aria-labelledby="examples-title">
       <p class="eyebrow">PYTHON EXAMPLES</p>
       <h2 id="examples-title" data-i18n="examplesTitle">Make your first plot</h2>

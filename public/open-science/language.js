@@ -2,6 +2,13 @@ const button = document.querySelector('#language');
 const elements = [...document.querySelectorAll('[data-i18n]')];
 const english = new Map(elements.map(el => [el, el.innerHTML]));
 const chinese = {
+  reuseTitle:'其他项目如何使用 AgentFEM 数据',
+  reuseGeometry:'一个模型能预测三种零件的变形吗？',
+  reuseStudy:'FormaMech 用 AgentFEM 的支架、直管和弯头数据，训练了一个能处理三种几何形状的模型。',
+  reuseCode:'FormaMech · 查看研究代码 ↗',
+  reuseHeat:'怎样从 HDF5 文件里读出温度场？',
+  reuseNotebook:'AeroTwin 以 AgentFEM 的瞬态导热数据为例，展示怎样查看网格、读取 61 个时刻的温度场。',
+  reuseRead:'AeroTwin · 查看数据分析笔记 ↗',
   gallery:'仿真案例库 →',
   repair:'复合材料补片修复 · 计算提速后，损伤分布变了吗？ →',
   steel:'钢板冲压后会弹回多少？看仿真回放 →',
