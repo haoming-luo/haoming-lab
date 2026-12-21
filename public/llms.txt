@@ -4,6 +4,8 @@
 
 ## Getting started
 
+- [AI in finite element analysis](https://lab.haoming-luo.com/ai-finite-element/): Agent-driven solves, neural operators and learned constitutive laws, with a reaction-force check.
+
 - [AgentFEM source and installation](https://github.com/haoming-luo/agentfem): See the repository for current installation requirements.
 - [First simulations](https://lab.haoming-luo.com/learn/en.html): Six introductory exercises with handouts in English, Chinese and French.
 - [Teaching kit](https://lab.haoming-luo.com/gallery/teach-en.html): Project archives, classroom activities and quizzes.

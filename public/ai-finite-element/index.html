@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI in finite element analysis: what does the AI actually do? | AgentFEM</title>
+<meta name="description" content="Compare an AI agent running FEA, a neural operator predicting displacement and a learned material law. Check two AgentFEM simulations with identical displacements but different forces.">
+<link rel="canonical" href="https://lab.haoming-luo.com/ai-finite-element/">
+<meta property="og:title" content="Can AI run finite element analysis? Check the forces.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lab.haoming-luo.com/ai-finite-element/">
+<meta property="og:image" content="https://lab.haoming-luo.com/gallery/cards/plane-en.png">
+<link rel="stylesheet" href="../gallery/style.css">
+<link rel="stylesheet" href="guide.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"AI in finite element analysis","author":{"@type":"Organization","name":"AgentFEM","url":"https://github.com/haoming-luo/agentfem"},"inLanguage":"en","url":"https://lab.haoming-luo.com/ai-finite-element/","image":"https://lab.haoming-luo.com/gallery/cards/plane-en.png","about":["Finite element analysis","AI agents","Neural operators","Constitutive modelling"]}
+</script>
+</head>
+<body>
+<header><a href="../">AgentFEM / Lab</a><nav><a href="../gallery/en.html">Examples</a><a href="../learn/en.html">First simulation</a><a href="https://github.com/haoming-luo/agentfem">GitHub ↗</a></nav></header>
+<main>
+<article>
+<section class="intro"><div>
+<small>ENGINEERING NOTES &nbsp; / &nbsp; FEA</small>
+<h1>AI in finite element analysis</h1>
+<p>When an AI assistant shows you a displacement plot, where did the numbers come from?</p>
+<p>An agent can run a finite element solver. A neural operator can estimate the field from earlier simulations. A neural material model can supply part of the stress update inside a calculation. Each calls for a different check.</p>
+</div>
+<div class="test">
+<small>01 &nbsp; / &nbsp; TWO SAVED SOLUTIONS</small>
+<h2>Same displacement. Same force?</h2>
+<p>Stretch a steel plate by 0.1 mm. Keep all in-plane boundary displacements unchanged. Switch the assumption about thickness.</p>
+<fieldset><legend>Can the plate get thinner?</legend>
+<label><input type="radio" name="mode" checked> Yes · Plane stress</label>
+<label><input type="radio" name="mode"> No · Plane strain</label>
+<div class="values" aria-live="polite">
+<div class="free"><b>8.400 MN</b>Right edge · top edge ≈ 0 MN</div>
+<div class="fixed"><b>9.854 MN</b>Right edge · top edge 3.635 MN ↑</div>
+</div>
+</fieldset>
+<p>Per metre of depth · AgentFEM 0.5.4</p>
+<a href="../gallery/plane-en.html">Inspect the model →</a> &nbsp; <a href="../gallery/plane-054.csv">Forces (CSV)</a>
+</div></section>
+<section class="body">
+<h2>What a convincing plot can hide</h2>
+<p>The plate is 100 × 40 mm. Its right edge moves 0.1 mm to the right and its top edge moves 0.012 mm down. The left and bottom edges cannot move in their normal directions. Tangential motion is free. Young’s modulus is 210 GPa and Poisson’s ratio is 0.3.</p>
+<p>Under plane stress, the top edge moves down naturally as the plate stretches. Under plane strain, the thickness cannot contract. The plate would contract more in the vertical direction if released, so holding the top edge at that same position requires an upward force.</p>
+<p>The right-edge force rises from 8.400 to 9.854 MN per metre of depth, about <strong>17.3%</strong>. Both solutions satisfy their equations. Only the physical setup tells you which one to use.</p>
+<h2>How do I run FEA with an AI agent?</h2>
+<p><a href="https://github.com/haoming-luo/agentfem">AgentFEM</a> is free, open-source finite element software built on FEniCSx. With AgentFEM installed locally, a coding agent such as Codex can prepare the inputs, run the solver and inspect its output. Try this in a session with access to your project:</p>
+<blockquote>Use AgentFEM to model a steel cantilever, 200 mm long, 20 mm high and 10 mm thick. Use plane stress, linear elasticity, E = 210 GPa and ν = 0.3. Clamp the left end. Distribute 200 N downward over the right edge, neglecting gravity. Save the model and run log. Report the vertical displacement at the midpoint of the right edge in mm and check the vertical support reaction. If you cannot run it, say so.</blockquote>
+<figure><img src="../learn/assets/beam-en.png" alt="AgentFEM displacement field for the cantilever with the largest downward displacement at its free end."><figcaption>Saved beam result · the deformation is magnified for display.</figcaption></figure>
+<p>The saved solution gives a downward deflection of <strong>0.3832 mm</strong>. A quick check with Euler–Bernoulli beam theory gives FL³/(3EI) = 0.3810 mm, with I = 10 × 20³/12 mm⁴. Equilibrium requires a vertical reaction of 200 N upward. This second check can catch a total force mistakenly applied at every loaded node.</p>
+<nav><a href="../gallery/beam-054.zip">Download the project</a><a href="../gallery/beam-en.html">Mesh comparison →</a><a href="../gallery/beam.csv">Displacements (CSV)</a></nav>
+<h2>When does a neural network do the calculation?</h2>
+<p>In a surrogate model, the network predicts a result for a new input within a family of problems. In a constitutive model, it may describe just one part of how material behaviour evolves. Here are two examples from our lab.</p>
+</section>
+<div class="labs">
+<section><a href="../structural-design/"><img loading="lazy" src="../assets/bracket-hero-small.webp" alt="Three-dimensional bracket in the design explorer"><h2>GINO · Predict a displacement field →</h2></a>
+<p>Change a bracket’s geometry and compare weight and displacement. The explorer uses precomputed cases. For a new bracket, check the prediction against a finite element solve on a geometry held out of training.</p>
+<nav><a href="https://huggingface.co/datasets/HaomingLuo/AgentFEM-Bracket-Elasticity">Dataset</a><a href="https://huggingface.co/HaomingLuo/AgentFEM-GINO-Bracket-128">Model and benchmarks</a></nav></section>
+<section><a href="../material-memory/"><img loading="lazy" src="../gallery/material-memory.png" alt="Stress response along a material loading path"><h2>DENIM · Learn how a material hardens →</h2></a>
+<p>Load a material, unload it and return to the same strain. Stress can be different the second time. DENIM learns hardening behaviour within a mechanics model. Test it on entire loading histories it has never seen.</p>
+<nav><a href="https://huggingface.co/datasets/HaomingLuo/AgentFEM-Material-Loading-Memory">Dataset</a><a href="https://huggingface.co/HaomingLuo/AgentFEM-DENIM">Model and benchmarks</a></nav></section>
+</div></article>
+</main>
+<footer>By the AgentFEM team <a href="../learn/en.html">Try six finite element exercises →</a></footer>
+</body></html>
