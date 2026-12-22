@@ -136,7 +136,7 @@ function explorer(stats,show,pairIndex){
  if(location.hash==='#designs')toggle(true,false);
  updatePlot=chart;new ResizeObserver(chart).observe(plot);
 }
-import {viewer} from './fields.js?v=07e81b198623';
+import {viewer} from './fields.js?v=7c5fb44504e8';
 const $=id=>document.getElementById(id);
 const all=s=>document.querySelectorAll(s);
 const englishTitle=document.title;
@@ -229,11 +229,11 @@ $('film').onclick=e=>{
  const r=$('film').getBoundingClientRect();
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('film').close();
 };
-import {wave} from './wave.js?v=07e81b198623';
+import {wave} from './wave.js?v=7c5fb44504e8';
 wave(get).catch(err=>console.error(err));
 
 async function get(url){
- const res=await fetch(url+'?v=07e81b198623');
+ const res=await fetch(url+'?v=7c5fb44504e8');
  if(!res.ok)throw Error('Could not load '+url);
  return res;
 }
@@ -376,7 +376,7 @@ near('gino',async()=>{
  show(0,true,null,0);
  select(0);
 });
-import {neural} from './neural.js?v=07e81b198623';
+import {neural} from './neural.js?v=7c5fb44504e8';
 near('curve',async()=>{
  const {x,y,pair}=series(),c=$('curve'),ctx=c.getContext('2d'),slider=$('step');
  let index=pair[0],frame=null,last=0,hits=[];
@@ -511,13 +511,13 @@ near('curve',async()=>{
  onLanguage=draw;draw();
  new IntersectionObserver(([e])=>{active=e.intersectionRatio>=.46;sync()},{threshold:[0,.46]}).observe(c);
 });
-import {forming} from './forming.js?v=07e81b198623';
+import {forming} from './forming.js?v=7c5fb44504e8';
 forming(get,still);
-import {motion} from './motion.js?v=07e81b198623';
+import {motion} from './motion.js?v=7c5fb44504e8';
 motion();
-import {landmark} from './physics.js?v=07e81b198623';
-import {dragon} from './dragon.js?v=07e81b198623';
-import {pavilion} from './pavilion.js?v=07e81b198623';
+import {landmark} from './physics.js?v=7c5fb44504e8';
+import {dragon} from './dragon.js?v=7c5fb44504e8';
+import {pavilion} from './pavilion.js?v=7c5fb44504e8';
 function paintPedal(canvas,video){
  if(video.readyState<2)return;
  const g=canvas.getContext('2d',{willReadFrequently:true}),d=Math.min(2.5,devicePixelRatio||1);
