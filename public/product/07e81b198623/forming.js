@@ -304,8 +304,11 @@ export function forming(get,still){
  function paint(){
   const {draw,bar,canvas,fig}=slides[current];
   const p=strokeAt(elapsed);
-  if(draw&&!fig.classList.contains('snapshot')){
-   draw(canvas.id==='press'?.5*p:p,canvas.id==='cup'?ease(elapsed/900):1);
+  if(draw&&!fig.classList.contains('snapshot')&&canvas.clientWidth&&canvas.clientHeight){
+   try{
+    draw(canvas.id==='press'?.5*p:p,canvas.id==='cup'?ease(elapsed/900):1);
+    if(!fig.classList.contains('painted'))fig.classList.add('painted');
+   }catch{still(canvas)}
   }
   bar.style.setProperty('--played',Math.max(.08,p));
  }
@@ -394,7 +397,7 @@ export function forming(get,still){
  };
  new IntersectionObserver(([e],observer)=>{
   if(e.isIntersecting){prepare(slides[current]);observer.disconnect()}
- },{rootMargin:'280px'}).observe(track);
+ },{rootMargin:'900px 0px'}).observe(track);
  new IntersectionObserver(([e])=>{
   visible=e.intersectionRatio>=.46;sync();
  },{threshold:[0,.46]}).observe(track);

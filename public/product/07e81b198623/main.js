@@ -136,7 +136,7 @@ function explorer(stats,show,pairIndex){
  if(location.hash==='#designs')toggle(true,false);
  updatePlot=chart;new ResizeObserver(chart).observe(plot);
 }
-import {viewer} from './fields.js?v=7c5fb44504e8';
+import {viewer} from './fields.js?v=823014997b1b';
 const $=id=>document.getElementById(id);
 const all=s=>document.querySelectorAll(s);
 const englishTitle=document.title;
@@ -229,11 +229,11 @@ $('film').onclick=e=>{
  const r=$('film').getBoundingClientRect();
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('film').close();
 };
-import {wave} from './wave.js?v=7c5fb44504e8';
+import {wave} from './wave.js?v=823014997b1b';
 wave(get).catch(err=>console.error(err));
 
 async function get(url){
- const res=await fetch(url+'?v=7c5fb44504e8');
+ const res=await fetch(url+'?v=823014997b1b');
  if(!res.ok)throw Error('Could not load '+url);
  return res;
 }
@@ -260,7 +260,13 @@ function still(c){
  const fig=c.closest('figure');
  if(fig.classList.contains('snapshot'))return;
  fig.classList.add('snapshot');
- c.style.backgroundImage='url("'+c.dataset.still+'")';
+ if(c.id==='gino')c.style.backgroundImage='url("'+c.dataset.still+'")';
+ else{
+  // Keep the inline frame until the high resolution replacement is decoded.
+  const poster=new Image();
+  poster.src=c.dataset.still;
+  poster.decode().then(()=>fig.style.setProperty('--poster','url("'+poster.src+'")')).catch(()=>{});
+ }
  const note=(el,cn,en)=>{
   const slot=nodes.find(([n])=>n===el);
   if(slot)slot[1]=en;else nodes.push([el,en]);
@@ -376,7 +382,7 @@ near('gino',async()=>{
  show(0,true,null,0);
  select(0);
 });
-import {neural} from './neural.js?v=7c5fb44504e8';
+import {neural} from './neural.js?v=823014997b1b';
 near('curve',async()=>{
  const {x,y,pair}=series(),c=$('curve'),ctx=c.getContext('2d'),slider=$('step');
  let index=pair[0],frame=null,last=0,hits=[];
@@ -511,13 +517,13 @@ near('curve',async()=>{
  onLanguage=draw;draw();
  new IntersectionObserver(([e])=>{active=e.intersectionRatio>=.46;sync()},{threshold:[0,.46]}).observe(c);
 });
-import {forming} from './forming.js?v=7c5fb44504e8';
+import {forming} from './forming.js?v=823014997b1b';
 forming(get,still);
-import {motion} from './motion.js?v=7c5fb44504e8';
+import {motion} from './motion.js?v=823014997b1b';
 motion();
-import {landmark} from './physics.js?v=7c5fb44504e8';
-import {dragon} from './dragon.js?v=7c5fb44504e8';
-import {pavilion} from './pavilion.js?v=7c5fb44504e8';
+import {landmark} from './physics.js?v=823014997b1b';
+import {dragon} from './dragon.js?v=823014997b1b';
+import {pavilion} from './pavilion.js?v=823014997b1b';
 function paintPedal(canvas,video){
  if(video.readyState<2)return;
  const g=canvas.getContext('2d',{willReadFrequently:true}),d=Math.min(2.5,devicePixelRatio||1);

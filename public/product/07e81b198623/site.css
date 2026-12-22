@@ -240,9 +240,17 @@ figcaption{font-size:14px}
 .drawing .story p:not(.topic){max-width:28ch;text-wrap:balance}
 .showroom,.slides{min-width:0;position:relative}
 .slides{overflow:hidden;overflow:clip;isolation:isolate;touch-action:pan-y pinch-zoom;user-select:none}
-.metal{padding-inline:5%;position:relative;opacity:0;visibility:hidden}
+.metal{padding-inline:5%;position:relative;opacity:0;visibility:hidden;display:grid;grid-template-columns:minmax(0,1fr)}
+.metal::before,.metal canvas{grid-area:1/1}
+.metal::before{content:'';background:var(--poster) center/contain no-repeat;pointer-events:none}
+.metal:not(.painted) canvas,.metal.snapshot canvas,.metal.painted:not(.snapshot)::before{opacity:0}
+.metal:not(.painted):not(.snapshot) .stroke,.metal:is(.painted,.snapshot) .sheetPreview{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .metal.painted:not(.snapshot)::before,.metal.painted:not(.snapshot) canvas{transition:opacity .32s ease}
+}
 .metal:not(:first-child){position:absolute;inset:0}
 .metal[data-active]{opacity:1;visibility:visible}
+.metal:not([data-active]) figcaption{visibility:hidden}
 .metal canvas{height:clamp(230px,min(35vw,57svh),605px)}
 .metal figcaption{display:flex;align-items:center;justify-content:center;gap:10px;margin:0;min-height:42px;font-size:14px;font-variant-numeric:tabular-nums}
 .metal figcaption span:first-child{color:var(--ice);font-weight:500}
